@@ -39,6 +39,9 @@ button.go{background:var(--red);color:#fff}button:disabled{opacity:.35;cursor:de
 <div class="who"><span>あいての山</span><span id="hit0"></span></div>
 <div class="row" id="oc"></div><div class="row notes" id="on"></div></div></section>
 <style>
+#bad{display:flex;gap:12px;align-items:center;max-width:460px;margin:12px auto 0;background:#fff8f3;color:var(--dark);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45;font-weight:700}#bad svg{width:58px;flex:none}
+#mc .slot{height:166px}#mc .tgt{outline-color:#e0313f}.mark{position:absolute;z-index:3;left:50%;bottom:calc(var(--h) + 96px);margin-left:-13px;border:13px solid transparent;border-top:18px solid #ff2436;border-bottom:0;filter:drop-shadow(0 0 1.5px #fff)}
+#foe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center;max-width:600px;min-height:112px;margin:0 auto 8px}#foe .k{border-radius:12px;font-size:14px;align-self:stretch}#foe small{font-size:13px;font-weight:700;color:#b01f33}#foe .k b{font-size:18px}#foe ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}#foe li+li{margin-top:4px}
 #net{font-size:15px;text-align:center;margin-bottom:6px}#net p{margin:0}#code{font-size:19px;letter-spacing:.12em;color:#ffe08a}#net button,#join button{margin:4px}
 #join{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin-top:10px}#cin{width:9.5em;min-height:44px;font:700 16px "Zen Maru Gothic",sans-serif;border:0;border-radius:12px;padding:8px 12px;background:#fff8f3;color:var(--dark);text-transform:uppercase}
 #mid{background:var(--deep);padding-block:12px}#msg{margin:0;font-weight:700;font-size:17px;text-align:center;min-height:3.2em;display:grid;place-items:center;white-space:pre-line}
@@ -51,10 +54,10 @@ button.go{background:var(--red);color:#fff}button:disabled{opacity:.35;cursor:de
 #pile{font-size:15px;color:var(--soft);margin:6px 0}
 #log{margin:8px 0 0;padding:0;list-style:none;font-size:15px;max-height:220px;overflow:auto}#log li{padding:4px 0;border-top:1px solid #ffffff22}
 </style>
-<section id="mid"><div class="in"><div id="net" hidden><p>部屋コード <b id="code"></b><button id="copy">招待リンクをコピー</button></p><p id="cs" aria-live="polite"></p></div><p id="msg" aria-live="polite"></p><div class="acts" id="acts"></div>
+<section id="mid"><div class="in"><div id="net" hidden><p>部屋コード <b id="code"></b><button id="copy">招待リンクをコピー</button></p><p id="cs" aria-live="polite"></p></div><div id="foe" aria-live="polite" hidden></div><p id="msg" aria-live="polite"></p><div class="acts" id="acts"></div>
 <div id="join"><button id="host">友達と遊ぶ部屋を作る</button><input id="cin" maxlength="6" autocomplete="off" aria-label="部屋コード" placeholder="部屋コード"><button id="enter">入る</button></div></div></section>
 <section id="me"><div class="in"><div class="who"><span>あなたの山</span><span id="hit1"></span></div>
-<div class="row" id="mc"></div><div class="row notes" id="mn"></div><div id="hand"></div>
+<div class="row" id="mc"></div><div class="row notes" id="mn"></div><div id="bad" role="alert" hidden><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 5L55 49H5Z" fill="#ffcc00" stroke="#000" stroke-width="7" stroke-linejoin="round"/><path d="M30 19V33" stroke="#000" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="42" r="3.4"/></svg><span>この並びでは始められません。<br>7から左右の端へ向かって、数字が小さくなるように並べてください。</span></div><div id="hand"></div>
 <div id="tools"><label><input type="checkbox" id="memo">候補メモを表示</label><button id="quit">最初から</button></div><p id="pile"></p><ol id="log"></ol></div></section>
 <style>
 #rules{background:var(--card);color:var(--dark);padding-block:32px 48px}#rules h2{font-size:28px;margin:0 0 12px}#rules h3{margin:24px 0 6px;font-size:18px}#rules p,#rules ul{margin:0 0 10px;max-width:42em}#rules ul{padding-left:1.3em}
@@ -89,9 +92,9 @@ const at=(s,i)=>`${who(s)}の左から${i+1}枚目`;
 // 進行。選択が必要なとき {p,k,...} を、演出の区切りで {k:'ev'} を返す
 function newGame(a,seed,first){const R=rng(seed),shuf=x=>{for(let i=x.length-1;i>0;i--){const j=R()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x};
  const deck=shuf(Object.keys(CARDS).flatMap(k=>Array(COPIES).fill(k)));
- const G={a,o:a.map(()=>Array(7).fill(false)),d:a.map(()=>Array(7).fill(0)),m:a.map(()=>Array(7).fill(0)),hand:[deck.splice(0,2),deck.splice(0,2)],deck,dis:[],log:[],hl:[],tmp:null,played:null,win:null,turn:0,cur:first,shuf};return G}
+ const G={a,o:a.map(()=>Array(7).fill(false)),d:a.map(()=>Array(7).fill(0)),m:a.map(()=>Array(7).fill(0)),hand:[deck.splice(0,2),deck.splice(0,2)],deck,dis:[],log:[],hl:[],tmp:null,played:null,win:null,rec:null,used:[null,null],turn:0,cur:first,shuf};return G}
 function draw1(G,p){if(!G.deck.length){if(!G.dis.length)return;G.deck=G.shuf(G.dis);G.dis=[];say(G,'捨て札を混ぜて、新しい山札にした。')}G.hand[p].push(G.deck.pop())}
-function say(G,t){G.log.unshift(t)}
+function say(G,t){G.log.unshift(t);if(G.rec)G.rec.t.push(t)}
 function open(G,s,i,fx){const v=G.a[s][i];G.o[s][i]=true;say(G,`${at(s,i)}が表に！ ${v}：${NAME[v]}`);if(v===7){G.win=1-s;throw G}fx.push([s,v])}
 function hurt(G,list,fx){G.hl=list.map(x=>[x[0],x[1]]);for(const[s,i,n]of list){G.d[s][i]+=n;G.m[s][i]=Math.max(G.m[s][i],G.d[s][i])}
  say(G,list.map(([s,i,n])=>`${at(s,i)}に${n}ダメージ`).join('、')+'。');for(const[s,i]of list)if(!G.o[s][i]&&flips(G.a[s][i],G.d[s][i]))open(G,s,i,fx)}
@@ -122,8 +125,8 @@ function* charFx(G,s,v,fx){const h=G.hand;
   const x=h[s][i];h[s][i]=c;G.dis[G.dis.indexOf(c)]=x;say(G,`霊媒師の効果：${who(s)}は「${CARDS[x][0]}」を捨て札の「${CARDS[c][0]}」と入れ替えた。`)}
  if(v===5){say(G,`狂人の効果：${who(s)}のすべてのキャラに1ダメージ。`);hurt(G,closed(G,s).map(i=>[s,i,1]),fx)}
  if(v===6){const t=yield*choose(G,{p:s,k:'char',opts:sel(G,1-s),msg:'狩人の効果：3ダメージを与える相手のキャラを選ぶ',n:3});say(G,'狩人の効果が発動。');hurt(G,[[...t,3]],fx)}}
-function* play(G){try{for(;;){const p=G.cur;G.turn++;G.played=null;if(G.turn>1)draw1(G,p);
-  if(G.hand[p].length){const i=yield{p,k:'card',opts:G.hand[p].map((_,i)=>i),msg:'使う手札を選ぶ'};const c=G.hand[p].splice(i,1)[0];G.dis.push(c);G.played=[p,c];G.hl=[];say(G,`${who(p)}は「${CARDS[c][0]}」を使った。`);yield{k:'ev'};
+function* play(G){try{for(;;){const p=G.cur;G.turn++;G.played=null;G.rec=null;if(G.turn>1)draw1(G,p);
+  if(G.hand[p].length){const i=yield{p,k:'card',opts:G.hand[p].map((_,i)=>i),msg:'使う手札を選ぶ'};const c=G.hand[p].splice(i,1)[0];G.dis.push(c);G.played=[p,c];G.hl=[];say(G,`${who(p)}は「${CARDS[c][0]}」を使った。`);G.rec=G.used[p]={c,t:[]};yield{k:'ev'};
    const fx=[];yield*cardFx(G,p,c,fx);yield{k:'ev'};while(fx.length){const[s,v]=fx.shift();if(v===1||v===4)continue;yield*charFx(G,s,v,fx);yield{k:'ev'}}}
   G.cur=1-p}}catch(e){if(e!==G)throw e}}
 // ---- CPU（伏せカードの中身は見ない） ----
@@ -166,36 +169,37 @@ $('kinds').innerHTML=Object.values(CARDS).map(([n,t])=>`<div><b>${n}</b><br>${t}
 // ---- 状態 ----
 // S：対戦の記録。並び・乱数の種・選択の履歴(dec)だけを持ち、同じ記録からは必ず同じ対戦になる。
 // 友達対戦では、この記録を2人のブラウザで送り合う。席は 0=部屋を作った人 1=入った人（CPU戦は 1=CPU）
-let S,G,it,req,pos=0,timer,selC=null,lv=1,memo=false,draft=pick(WALL);
+let S,G,it,req,pos=0,timer,selC=null,lv=1,memo=false,draft=pick(WALL),from=null;
 const rnd=()=>Math.random()*2**31|0;
 const base=(net,seed,first)=>({net,round:0,seed,first,a:[null,null],dec:[],w:[0,0],sc:-1,ph:'set'});
 const firstOf=()=>S.first^(S.round&1);
 const both=()=>S.a[0]&&S.a[1];
 function newCpu(){ME=0;FOE='CPU';S=base(false,rnd(),+(Math.random()<.5));draw()}
-function nextRound(){S.round++;S.a=[null,null];S.dec=[];S.ph='set';draft=pick(WALL);
+function nextRound(){S.round++;S.a=[null,null];S.dec=[];S.ph='set';draft=pick(WALL);from=null;
  if(S.next&&S.next.round===S.round){S.a[1-ME]=S.next.a[1-ME]}S.next=null;if(conn)setCs('あいてとつながっています。');save();sync();draw()}
-function ready(){S.a[ME]=[...draft];if(!S.net)S.a[1]=pick(WALL);S.ph='wait';save();sync();if(both())start();else draw()}
+const good=()=>ALL.some(x=>x.join()===draft.join());
+function ready(){if(!good())return;from=null;S.a[ME]=[...draft];if(!S.net)S.a[1]=pick(WALL);S.ph='wait';save();sync();if(both())start();else draw()}
 function take(r){if(!r.done){req=r.value;return}req=null;S.ph='over';if(S.sc!==S.round){S.sc=S.round;S.w[G.win]++}save()}
 function start(){clearTimeout(timer);S.ph='play';G=newGame(S.a.map(x=>[...x]),S.seed+S.round*7919|0,firstOf());it=play(G);pos=0;let r=it.next();
  while(!r.done&&pos<S.dec.length)r=r.value.k==='ev'?it.next():it.next(S.dec[pos++]);take(r);run()}
 function run(){clearTimeout(timer);selC=null;draw();if(!req)return;
- if(req.k==='ev')timer=setTimeout(()=>{take(it.next());run()},1100);
+ if(req.k==='ev')timer=setTimeout(()=>{take(it.next());run()},G.played&&G.played[0]!==ME?1700:1100);
  else if(pos<S.dec.length)timer=setTimeout(()=>{const d=S.dec[pos];if(!(d>=0&&d<req.opts.length))return setCs('データが食い違いました。2人ともページを読み込み直してください。');pos++;take(it.next(d));run()},500);
  else if(!S.net&&req.p===1)timer=setTimeout(()=>answer(decide(G,req,lv?2.5:.05)),900)}
 function answer(i){S.dec.push(i);pos++;save();sync();take(it.next(i));run()}
 const mine=()=>S.ph==='play'&&req&&req.k!=='ev'&&req.p===ME&&pos===S.dec.length;
 
 // ---- 画面 ----
-function cards(el,nel,p){const me=p===ME,set=S.ph==='set'||S.ph==='wait',over=S.ph==='over',a=set?(me?S.a[ME]||draft:Array(7).fill(0)):G.a[p],ws=memo&&S.ph==='play'?belief(G,p):null;
- el.innerHTML=a.map((n,i)=>{const op=!set&&G.o[p][i],show=me||op||over,oi=mine()&&req.k==='char'?req.opts.findIndex(o=>o[0]===p&&o[1]===i):-1,can=set?me&&S.ph==='set'&&n!==7:oi>=0,hl=!set&&G.hl.some(x=>x[0]===p&&x[1]===i),h=show?6+(n-1)*8:24,d=set?0:G.d[p][i],t=!set&&G.tmp&&G.tmp.s===p?G.tmp.n[i]:0;
-  return `<div class="slot" style="--h:${h}px"><button data-i="${set?i:oi}" ${can?'':'disabled'} class="c ${show?'':'back'} ${can?'can':''} ${hl?'hl':''} ${can&&!set?'tgt':''} ${op?'open':''}" aria-label="左から${i+1}枚目 ${show?n+' '+NAME[n]:'伏せカード'} ダメージ${d}">${show?`<span class="num">${n}</span>${svg(ART[n])}`:BACK}</button>${(d||t)&&!op?`<span class="dmg ${t?'tmp':''}">${d+t}</span>`:''}</div>`}).join('');
+function cards(el,nel,p){const me=p===ME,set=S.ph==='set'||S.ph==='wait',fr=me&&S.ph==='set'?from:null,over=S.ph==='over',a=set?(me?S.a[ME]||draft:Array(7).fill(0)):G.a[p],ws=memo&&S.ph==='play'?belief(G,p):null;
+ el.innerHTML=a.map((n,i)=>{const op=!set&&G.o[p][i],show=me||op||over,oi=mine()&&req.k==='char'?req.opts.findIndex(o=>o[0]===p&&o[1]===i):-1,can=set?me&&S.ph==='set':oi>=0,hl=!set&&G.hl.some(x=>x[0]===p&&x[1]===i),h=show?6+(n-1)*8:24,d=set?0:G.d[p][i],t=!set&&G.tmp&&G.tmp.s===p?G.tmp.n[i]:0;
+  return `<div class="slot" style="--h:${h}px">${fr===i?'<i class="mark" aria-hidden="true"></i>':''}<button data-i="${set?i:oi}" ${can?'':'disabled'} class="c ${show?'':'back'} ${can?'can':''} ${hl?'hl':''} ${can&&!set||fr!==null&&fr!==i?'tgt':''} ${fr===i?'sel':''} ${op?'open':''}" aria-label="左から${i+1}枚目 ${show?n+' '+NAME[n]:'伏せカード'} ダメージ${d}">${show?`<span class="num">${n}</span>${svg(ART[n])}`:BACK}</button>${(d||t)&&!op?`<span class="dmg ${t?'tmp':''}">${d+t}</span>`:''}</div>`}).join('');
  nel.innerHTML=ws?a.map((_,i)=>`<div>${G.o[p][i]?'':`<span class="chip may">${[...new Set(ws.map(x=>x.a[i]))].sort().join(' ')}</span>`}</div>`).join(''):''}
 const kc=(c,x)=>`<button class="k ${x.sel?'sel':''}" data-i="${x.i}" ${x.can?'':'disabled'}><b>${CARDS[c][0]}</b>${CARDS[c][1]}</button>`;
 function draw(){const F=1-ME;cards($('oc'),$('on'),F);cards($('mc'),$('mn'),ME);
  $('score').textContent=`あなた ${S.w[ME]} − ${S.w[F]} ${FOE}`;$('lv').hidden=S.net;$('net').hidden=!S.net;$('join').hidden=S.net||S.ph!=='set';$('quit').textContent=S.net?'部屋を出る':'最初から';
  let m='',act='',hand='';$('hit0').textContent=$('hit1').textContent=$('pile').textContent=$('log').innerHTML='';
  if(S.round<0)m='友達の部屋につないでいます…';
- else if(S.ph==='set'){m='自分の山をつくろう。\n1〜6をタップすると、7の反対側へ移ります。';act='<button id="rnd">おまかせ</button><button class="go" id="start">この並びで始める</button>'}
+ else if(S.ph==='set'){m=from===null?'自分の山をつくろう。\n動かすカードを選んでください。':`「${draft[from]} ${NAME[draft[from]]}」の\n入れ替え先を選んでください。`;act=`<button id="rnd">おまかせ</button><button class="go" id="start" ${good()?'':'disabled'}>この並びで始める</button>`}
  else if(S.ph==='wait')m='準備できました。\nあいてが山を並べ終わるのを待っています。';
  else{$('hit0').textContent=`手札 ${G.hand[F].length}枚`;$('hit1').textContent=S.ph==='play'?(G.cur===ME?'あなたの番':FOE+'の番'):'';
   const cnt={};G.dis.forEach(c=>cnt[c]=(cnt[c]||0)+1);$('pile').textContent=`山札 ${G.deck.length}枚　捨て札：${Object.keys(cnt).map(c=>CARDS[c][0]+(cnt[c]>1?'×'+cnt[c]:'')).join('、')||'なし'}`;
@@ -203,15 +207,17 @@ function draw(){const F=1-ME;cards($('oc'),$('on'),F);cards($('mc'),$('mn'),ME);
   const my=mine(),hk=my&&(req.k==='card'||req.k==='hand'),last=G.log[0]||who(firstOf())+'が先攻です。';
   if(S.ph==='over'){m=(G.win===ME?'あなたの勝ち！':'あなたの負け。')+'\n'+last;act='<button class="go" id="again">もう1回遊ぶ</button>'}
   else if(my)m=(req.card?`「${CARDS[req.card][0]}」`:last)+'\n'+req.msg;
-  else m=G.played&&req.k==='ev'?`${who(G.played[0])}「${CARDS[G.played[1]][0]}」\n${last}`:last+`\n${FOE}が考えています…`;
+  else m=G.played&&req.k==='ev'?(G.played[0]===ME?`あなた「${CARDS[G.played[1]][0]}」\n${last}`:`${FOE}の番`):last+`\n${FOE}が考えています…`;
   if(my&&req.k==='dis')hand=req.opts.map((c,i)=>kc(c,{i,can:true,sel:selC===i})).join('');else hand=G.hand[ME].map((c,i)=>kc(c,{i,can:hk,sel:hk&&selC===i})).join('');
   if(my&&req.k!=='char')act=`<button class="go" id="use" ${selC===null?'disabled':''}>${req.k==='card'?'このカードを使う':req.k==='dis'?'このカードを取る':'このカードに決める'}</button>`}
+ $('bad').hidden=!(S.ph==='set'&&S.round>=0&&!good());
+ const u=(S.ph==='play'||S.ph==='over')&&G.used[F];$('foe').hidden=!u;if(u)$('foe').innerHTML=`<div class="k"><small>${FOE}が使ったカード</small><b>${CARDS[u.c][0]}</b>${CARDS[u.c][1]}</div><ul>${u.t.map(t=>`<li>${t}</li>`).join('')||'<li>効果を処理しています…</li>'}</ul>`;
  $('msg').textContent=m;$('acts').innerHTML=act;$('hand').innerHTML=hand}
 const tap=e=>{const b=e.target.closest('button');return b&&!b.disabled?+b.dataset.i:-1};
 $('oc').onclick=e=>{const i=tap(e);if(i>=0&&mine())answer(i)};
-$('mc').onclick=e=>{const i=tap(e);if(i<0)return;if(S.ph!=='set'){if(mine())answer(i);return}const a=draft,w=a.indexOf(7),n=a[i],L=a.slice(0,w).filter(x=>x!==n),R=a.slice(w+1).filter(x=>x!==n);(i<w?R:L).push(n);draft=[...L.sort((x,y)=>x-y),7,...R.sort((x,y)=>y-x)];draw()};
+$('mc').onclick=e=>{const i=tap(e);if(i<0)return;if(S.ph!=='set'){if(mine())answer(i);return}if(from===null)from=i;else{const a=[...draft];[a[from],a[i]]=[a[i],a[from]];draft=a;from=null}draw()};
 $('hand').onclick=e=>{const i=tap(e);if(i>=0){selC=i;draw();$('hand').children[i].focus({preventScroll:true})}};
-$('acts').onclick=e=>{const id=e.target.id;if(id==='rnd'){draft=pick(WALL);draw()}if(id==='start')ready();if(id==='use'&&selC!==null)answer(selC);if(id==='again')nextRound()};
+$('acts').onclick=e=>{const id=e.target.id;if(id==='rnd'){draft=pick(WALL);from=null;draw()}if(id==='start')ready();if(id==='use'&&selC!==null)answer(selC);if(id==='again')nextRound()};
 $('quit').onclick=()=>{clearTimeout(timer);if(!S.net){const w=S.w,f=S.first;newCpu();S.w=w;S.first=f;draw();return}
  if($('quit').textContent!=='本当に出る？'){$('quit').textContent='本当に出る？';setTimeout(()=>{if(S.net)$('quit').textContent='部屋を出る'},3000);return}leave()};
 $('lv').onchange=e=>{lv=+e.target.value};$('memo').onchange=e=>{memo=e.target.checked;draw()};
