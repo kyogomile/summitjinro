@@ -45,7 +45,7 @@ button.go{background:var(--red);color:#fff}button:disabled{opacity:.35;cursor:de
 #me #hand{margin:0 auto 6px}#hand:empty{display:none}#fx{position:absolute;inset:0 0 auto;height:0;z-index:20;pointer-events:none}.fxi{position:absolute;pointer-events:none;will-change:transform}.fxi>svg{width:100%;height:100%;display:block;overflow:visible}.fxn{display:grid;place-items:center}.fxn .num{font-size:44px;-webkit-text-stroke:9px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #34183a55;white-space:nowrap}.ball{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--deep);color:#fff;border:3px solid #fff;font-size:22px}.plate{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:4px;background:#fff8f3;color:var(--dark);border:4px solid #34183a;border-radius:16px;box-shadow:0 6px 0 #26102b88}.plate svg{width:58%;height:auto}.plate b{font-size:15px;white-space:nowrap}
 .fxd{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#1a0a1ed9;animation:fxd 2.3s both}.fxd.won{background:#34183ab8}.fxd .wolf{width:min(46vw,210px);animation:wolf .6s .1s cubic-bezier(.3,1.7,.5,1) both}.fxd .num{position:relative;z-index:2;-webkit-text-stroke:8px #34183a;paint-order:stroke fill;font-size:clamp(28px,8vw,52px);color:#fff}.claw{position:absolute;inset:0;margin:auto;width:min(92vw,520px);z-index:1}.claw path{animation:claw .28s both ease-in}
 @keyframes fxd{0%,100%{opacity:0}8%,82%{opacity:1}}@keyframes wolf{from{transform:scale(.1) rotate(-20deg)}}@keyframes claw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-#lv{display:flex;align-items:center;gap:2px;background:#fff8f3;border-radius:12px;padding:3px 3px 3px 12px;font-weight:700}#lv[hidden]{display:none}#lv span{margin-right:6px}#lv button{background:none;color:var(--dark);padding:6px 14px;border-radius:9px;min-height:40px}#lv button:hover{background:#f6ded6}#lv button[aria-pressed=true]{background:var(--red);color:#fff}#ol b{text-align:center;font-size:18px;line-height:1.3;color:#fff}#exd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 16px;background:#fff8f3;color:var(--dark);text-align:center}#exd::backdrop{background:#1a0a1ecc}#exd h2{font-size:24px;margin:0 0 8px}#exd p{margin:0 0 10px;text-align:left}#exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin-bottom:16px}.ex{display:grid;grid-template-columns:repeat(7,minmax(0,32px));gap:3px;align-items:end;justify-content:center;height:78px;background:#f6ded6;border-radius:10px;padding:0 8px 6px}.ex .num{background:#fff;border-radius:6px;height:36px;line-height:36px;font-size:18px;box-shadow:0 2px 0 #26102b33}.ex .w{background:#e0313f;color:#fff}#exn{max-width:250px;margin:0 auto 14px}
+body .c.back{background:#1c0a18;box-shadow:inset 0 0 0 2px #1c0a18,inset 0 0 0 4px #f03a45,0 4px 0 #26102b66}body .c.back svg{inset:0;margin:auto;width:86%;height:80%}#lv{display:flex;align-items:center;gap:2px;background:#fff8f3;border-radius:12px;padding:3px 3px 3px 12px;font-weight:700}#lv[hidden]{display:none}#lv span{margin-right:6px}#lv button{background:none;color:var(--dark);padding:6px 14px;border-radius:9px;min-height:40px}#lv button:hover{background:#f6ded6}#lv button[aria-pressed=true]{background:var(--red);color:#fff}#ol b{text-align:center;font-size:18px;line-height:1.3;color:#fff}#exd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 16px;background:#fff8f3;color:var(--dark);text-align:center}#exd::backdrop{background:#1a0a1ecc}#exd h2{font-size:24px;margin:0 0 8px}#exd p{margin:0 0 10px;text-align:left}#exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin-bottom:16px}.ex{display:grid;grid-template-columns:repeat(7,minmax(0,32px));gap:3px;align-items:end;justify-content:center;height:78px;background:#f6ded6;border-radius:10px;padding:0 8px 6px}.ex .num{background:#fff;border-radius:6px;height:36px;line-height:36px;font-size:18px;box-shadow:0 2px 0 #26102b33}.ex .w{background:#e0313f;color:#fff}#exn{max-width:250px;margin:0 auto 14px}
 #fh{max-width:600px;margin:0 auto 10px;border:2px solid #ffb3a3;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45}#fh>b{color:#ffb3a3}#fh div b{margin-right:.7em;font-size:15px}.mark{position:absolute;z-index:3;left:50%;bottom:calc(var(--h) + 96px);margin-left:-13px;border:13px solid transparent;border-top:18px solid #ff2436;border-bottom:0;filter:drop-shadow(0 0 1.5px #fff)}
 #foe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center;max-width:600px;min-height:112px;margin:0 auto 8px}#foe .k{border-radius:12px;font-size:14px;align-self:stretch}#foe small{font-size:13px;font-weight:700;color:#b01f33}#foe .k b{font-size:18px}#foe ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}#foe li+li{margin-top:4px}
 #net{font-size:15px;text-align:center;margin-bottom:6px}#net p{margin:0}#code{font-size:19px;letter-spacing:.12em;color:#ffe08a}#net button,#join button{margin:4px}
@@ -73,7 +73,7 @@ button.go{background:var(--red);color:#fff}button:disabled{opacity:.35;cursor:de
 <div id="tip" role="status" hidden></div><section id="rules"><div class="in"><h2>遊び方</h2>
 <p>相手の人狼（7）を先に表にしたほうの勝ちです。手札でダメージを与え、表になるかどうかから数字を推理します。</p>
 <h3>準備</h3><p>1〜7を、7を頂点に左右へ小さくなるように並べて伏せます。共通の山札から2枚ずつ引きます。</p>
-<h3>自分の番</h3><ul><li>山札から1枚引きます（先攻の1ターン目は引きません）。</li><li>手札を1枚選んで使います。</li><li>効果がすべて終わったら、相手の番です。</li></ul>
+<h3>自分の番</h3><ul><li>山札から1枚引きます。</li><li>手札を1枚選んで使います。</li><li>効果がすべて終わったら、相手の番です。</li></ul>
 <h3>ダメージ</h3><p>対戦の記録では、相手のキャラを左からA〜G、自分のキャラを数字で表します。</p><p>数字と同じだけダメージを受けたキャラは表になり、効果が発動します。2ダメージで表にならなければ「3以上」とわかります。ただし、4のキツネはどれだけダメージを受けても表になりません。</p>
 <h3>友達と遊ぶ</h3><p>「友達と遊ぶ部屋を作る」を押し、招待リンクか部屋コードを友達に送ります。友達が入って、2人とも並べ終わると始まります。対戦中は2人ともこのページを開いたままにしてください。</p><h3>キャラクター</h3><p>「持ち主」は、そのキャラを並べたプレイヤーです。</p><div id="chars" class="g"></div>
 <h3>手札カード</h3><p>13種類を2枚ずつ、合計26枚使います。「端」は、伏せてあるキャラの中での端です。一度確認した相手の手札は、使われるまで見返せます。</p><div id="kinds" class="g"></div></div></section>
@@ -149,7 +149,7 @@ function* charFx(G,s,v,fx){G.src='n'+v;G.by=s;
  if(v===3){const t=yield*choose(G,{p:s,k:'char',opts:sel(G,s).filter(([s,i])=>G.d[s][i]>0),msg:'霊媒師の効果：最大まで回復する自分のキャラを選ぶ',heal:99});if(t)heal(G,t,99,'霊媒師の効果：')}
  if(v===5){hurt(G,closed(G,s).map(i=>[s,i,1]),fx,'狂人の効果：')}
  if(v===6){const t=yield*choose(G,{p:s,k:'char',opts:sel(G,1-s),msg:'狩人の効果：3ダメージを与える相手のキャラを選ぶ',n:3});hurt(G,[[...t,3]],fx,'狩人の効果：')}}
-function* play(G){try{for(;;){const p=G.cur;G.turn++;G.played=null;G.rec=null;if(G.turn>1)draw1(G,p);
+function* play(G){try{for(;;){const p=G.cur;G.turn++;G.played=null;G.rec=null;draw1(G,p);
   if(G.hand[p].length){const i=yield{p,k:'card',opts:G.hand[p].map((_,i)=>i),msg:'使う手札を選ぶ'};const c=drop(G,p,i);G.played=[p,c];G.fx.push({t:'use',p,c});G.hl=[];say(G,`${who(p)}は「${CARDS[c][0]}」を使った。`);G.rec=G.used[p]={c,t:[]};yield{k:'ev'};
    const fx=[];yield*cardFx(G,p,c,fx);yield{k:'ev'};while(fx.length){const[s,v]=fx.shift();if(v===1||v===4)continue;yield*charFx(G,s,v,fx);yield{k:'ev'}}}
   G.cur=1-p}}catch(e){if(e!==G)throw e}}
@@ -188,7 +188,7 @@ const ART=['',
  man('#3f6b57','<path fill="#2f5545" d="M8 25H52L44 20Q42 9 30 9T16 20Z"/><path d="M40 12L50 2L46 16Z" fill="#e0313f"/><path d="M47 60L54 28" stroke="#6b3f22" stroke-width="4"/>'),
  '<path fill="#59546b" d="M10 4L24 17H36L50 4L53 34Q46 48 38 58H22Q14 48 7 34Z"/><path fill="#aaa5ba" d="M20 38Q30 30 40 38L36 58H24Z"/><path d="M16 27L26 31L18 33ZM44 27L34 31L42 33Z" fill="#ffe08a"/><path d="M25 41h10l-5 6Z" fill="#26102b"/><path d="M24 51l3 5 3-5 3 5 3-5Z" fill="#fff"/>'];
 const svg=s=>`<svg viewBox="0 0 60 60" aria-hidden="true">${s}</svg>`;
-const BACK=svg('<path fill="#b01f33" d="M6 60Q4 14 30 4Q56 14 54 60Z"/><ellipse cx="30" cy="33" rx="13" ry="15" fill="#5a1024"/><path d="M22 34h5M33 34h5" stroke="#ffd2b0" stroke-width="3"/>');
+const BACK=svg('<path fill="#f03a45" fill-rule="evenodd" d="M30 58L25 52L20 54L18 47L10 46L13 38L5 33L11 27L8 3L22 16Q30 12 38 16L52 3L49 27L55 33L47 38L50 46L42 47L40 54L35 52ZM14 26L26 34L17 34.500ZM46 26L34 34L43 34.500ZM25 44H35L30 50ZM29 19H31L30 30ZM13 12L15 21L19 18ZM47 12L45 21L41 18Z"/>');
 // 手札カードの絵
 const K='#34183a',RED='#e0313f',SK='#ffd2b0';
 const fist=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="0" y="4" width="26" height="21" rx="7" fill="${c}"/><path d="M7 5v9M13.500 4v10M20 5v9" stroke="${K}" stroke-width="1.800" stroke-linecap="round"/><path d="M3 18Q12 13 18 19" stroke="${K}" stroke-width="1.800" fill="none" stroke-linecap="round"/><rect x="5" y="24" width="16" height="9" rx="2" fill="${RED}"/></g>`;
@@ -289,13 +289,13 @@ $('exs').innerHTML=EX.map(exRow).join('');$('exn').innerHTML=exRow(NG);
 $('exb').onclick=()=>{setTip(null);$('exd').showModal()};$('exc').onclick=()=>$('exd').close();$('exd').onclick=e=>{if(e.target===$('exd'))$('exd').close()};
 
 // ---- 通信（PeerJS） ----
-const PREFIX='akazukin-jinro-v4-',OPT=window.PEER_OPTS;
+const PREFIX='akazukin-jinro-v5-',OPT=window.PEER_OPTS;
 let peer=null,conn=null,code='',beat=0,retry,gone=false,tok;
 const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(s().getItem(k));v===null?s().removeItem(k):s().setItem(k,JSON.stringify(v))}catch(e){return null}};
 const ses=()=>sessionStorage,loc=()=>localStorage;
 const setCs=t=>{$('cs').textContent=t};
 const link=()=>location.href.split('#')[0]+'#'+code;
-function save(){if(!S.net||S.round<0)return;const x={S,ME,code,tok,at:Date.now()};store(ses,'akz4',x);if(ME===0)store(loc,'akz4-host',x)}
+function save(){if(!S.net||S.round<0)return;const x={S,ME,code,tok,at:Date.now()};store(ses,'akz5',x);if(ME===0)store(loc,'akz5-host',x)}
 function sync(){if(S.net&&S.round>=0&&conn&&conn.open)conn.send({t:'state',s:{round:S.round,seed:S.seed,first:S.first,a:S.a,dec:S.dec,w:S.w,sc:S.sc}})}
 const okA=a=>a===null||Array.isArray(a)&&ALL.some(x=>x.join()===a.join());
 const okS=s=>s&&[s.round,s.seed,s.first,s.sc].every(Number.isInteger)&&Array.isArray(s.a)&&s.a.length===2&&s.a.every(okA)&&Array.isArray(s.dec)&&s.dec.length<5000&&s.dec.every(Number.isInteger)&&Array.isArray(s.w)&&s.w.length===2&&s.w.every(Number.isInteger);
@@ -330,7 +330,7 @@ function dial(){const old=peer;peer=null;try{old&&old.destroy()}catch(e){}const 
 function host(){if(!lib())return;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';code=Array.from({length:6},()=>A[Math.random()*A.length|0]).join('');online(0);S=base(true,rnd(),+(Math.random()<.5));save();openRoom();draw()}
 function join(c){if(!lib())return;code=c;tok=Math.random().toString(36).slice(2);online(1);S=base(true,0,0);S.round=-1;S.ph='wait';setCs('接続しています…');draw();dial()}
 function resume(x,fall){if(!lib())return;code=x.code;tok=x.tok;online(x.ME);S=x.S;if(S.a[ME])draft=[...S.a[ME]];if(both())start();else{S.ph=S.a[ME]?'wait':'set';draw()}if(ME)dial();else openRoom(fall)}
-function leave(){stop();store(ses,'akz4',null);if(ME===0)store(loc,'akz4-host',null);history.replaceState(null,'',location.pathname+location.search);newCpu()}
+function leave(){stop();store(ses,'akz5',null);if(ME===0)store(loc,'akz5-host',null);history.replaceState(null,'',location.pathname+location.search);newCpu()}
 setInterval(()=>{if(!S.net||!conn)return;if(conn.open)conn.send({t:'ping'});if(Date.now()-beat>16000)lost()},4000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!S.net)return;if(peer&&!peer.destroyed&&peer.disconnected)peer.reconnect();if(ME===1&&!(conn&&conn.open))again()});
 $('host').onclick=host;
@@ -438,7 +438,7 @@ const EV={
  steal({p,c}){const a=org(1-p),b=org(p);snd('steal');fly(`<div class="plate">${svg(HART[c])}<b>${CARDS[c][0]}</b></div>`,a,b,120,620,{arc:-30,spin:360,ease:'cubic-bezier(.6,-.3,.4,1)'})},
  see({s}){const i=G.a[s].indexOf(2),[x,y]=cen(s,i);snd('see');put('<svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="36" fill="#9fe3f0" stroke="#34183a" stroke-width="4"/><circle cx="37" cy="33" r="9" fill="#fff"/><path d="M26 86Q50 72 74 86L70 95H30Z" fill="#6a4bb0" stroke="#34183a" stroke-width="4"/></svg>',x,y-20,110,[{transform:'scale(.2)'},{transform:'scale(1.100)',offset:.3},{transform:'scale(1)',offset:.75},{transform:'scale(1.200)',opacity:0}],1000);bits(x,y-24,TWK('#fff1c9'),7,80)}};
 function playFx(e){if(S.ph!=='play'&&S.ph!=='over')return;if(calm.matches){const n={hit:e.src==='gren'?'boom':'pow',win:e.s!==ME?'win':'lose',open:'flip'}[e.t]||e.t;snd(n);return}try{EV[e.t](e)}catch(x){console.error(x)}}
-function boot(){newCpu();const c=location.hash.slice(1).toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const s=store(ses,'akz4'),h=store(loc,'akz4-host');
+function boot(){newCpu();const c=location.hash.slice(1).toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const s=store(ses,'akz5'),h=store(loc,'akz5-host');
  if(s&&s.code===c)resume(s);else if(h&&h.code===c)resume(h,true);else join(c)}
 window.addEventListener('hashchange',()=>{const c=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{6}$/.test(c)&&c!==code){stop();boot()}});
 boot();
