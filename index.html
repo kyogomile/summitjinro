@@ -45,7 +45,7 @@ button.go{background:var(--red);color:#fff}button:disabled{opacity:.35;cursor:de
 #me #hand{margin:0 auto 6px}#hand:empty{display:none}#fx{position:absolute;inset:0 0 auto;height:0;z-index:20;pointer-events:none}.fxi{position:absolute;pointer-events:none;will-change:transform}.fxi>svg{width:100%;height:100%;display:block;overflow:visible}.fxn{display:grid;place-items:center}.fxn .num{font-size:44px;-webkit-text-stroke:9px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #34183a55;white-space:nowrap}.ball{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--deep);color:#fff;border:3px solid #fff;font-size:22px}.plate{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:4px;background:#fff8f3;color:var(--dark);border:4px solid #34183a;border-radius:16px;box-shadow:0 6px 0 #26102b88}.plate svg{width:58%;height:auto}.plate b{font-size:15px;white-space:nowrap}
 .fxd{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#1a0a1ed9;animation:fxd 2.3s both}.fxd.won{background:#34183ab8}.fxd .wolf{width:min(46vw,210px);animation:wolf .6s .1s cubic-bezier(.3,1.7,.5,1) both}.fxd .num{position:relative;z-index:2;-webkit-text-stroke:8px #34183a;paint-order:stroke fill;font-size:clamp(28px,8vw,52px);color:#fff}.claw{position:absolute;inset:0;margin:auto;width:min(92vw,520px);z-index:1}.claw path{animation:claw .28s both ease-in}
 @keyframes fxd{0%,100%{opacity:0}8%,82%{opacity:1}}@keyframes wolf{from{transform:scale(.1) rotate(-20deg)}}@keyframes claw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-body .c.back{background:#1c0a18;box-shadow:inset 0 0 0 2px #1c0a18,inset 0 0 0 4px #f03a45,0 4px 0 #26102b66}body .c.back svg{inset:0;margin:auto;width:86%;height:80%}#lv{display:flex;align-items:center;gap:2px;background:#fff8f3;border-radius:12px;padding:3px 3px 3px 12px;font-weight:700}#lv[hidden]{display:none}#lv span{margin-right:6px}#lv button{background:none;color:var(--dark);padding:6px 14px;border-radius:9px;min-height:40px}#lv button:hover{background:#f6ded6}#lv button[aria-pressed=true]{background:var(--red);color:#fff}#ol b{text-align:center;font-size:18px;line-height:1.3;color:#fff}#exd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 16px;background:#fff8f3;color:var(--dark);text-align:center}#exd::backdrop{background:#1a0a1ecc}#exd h2{font-size:24px;margin:0 0 8px}#exd p{margin:0 0 10px;text-align:left}#exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin-bottom:16px}.ex{display:grid;grid-template-columns:repeat(7,minmax(0,32px));gap:3px;align-items:end;justify-content:center;height:78px;background:#f6ded6;border-radius:10px;padding:0 8px 6px}.ex .num{background:#fff;border-radius:6px;height:36px;line-height:36px;font-size:18px;box-shadow:0 2px 0 #26102b33}.ex .w{background:#e0313f;color:#fff}#exn{max-width:250px;margin:0 auto 14px}
+body .c.back{background:#1c0a18;box-shadow:inset 0 0 0 2px #1c0a18,inset 0 0 0 4px #f03a45,0 4px 0 #26102b66}body .c.back svg{inset:0;margin:auto;width:86%;height:80%}.fxc{display:grid;place-items:center}.ann{width:250px;display:grid;justify-items:center;gap:4px;padding:0 14px 14px;background:#fff8f3;color:var(--dark);border:4px solid #34183a;border-radius:18px;box-shadow:0 8px 0 #1a0a1e99;text-align:center;overflow:hidden}.ann small{justify-self:stretch;margin:0 -14px 6px;padding:6px;background:#2a7f77;color:#fff;font-size:15px;font-weight:700}.ann.foe small{background:var(--red)}.ann svg{width:76px;height:76px}.ann b{font-size:22px;line-height:1.2}.ann span{font-size:15px;line-height:1.45}.via{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.35}#foe .k .via svg{width:34px;height:34px}#foe .k .via b{font-size:14px;display:block}#lv{display:flex;align-items:center;gap:2px;background:#fff8f3;border-radius:12px;padding:3px 3px 3px 12px;font-weight:700}#lv[hidden]{display:none}#lv span{margin-right:6px}#lv button{background:none;color:var(--dark);padding:6px 14px;border-radius:9px;min-height:40px}#lv button:hover{background:#f6ded6}#lv button[aria-pressed=true]{background:var(--red);color:#fff}#ol b{text-align:center;font-size:18px;line-height:1.3;color:#fff}#exd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 16px;background:#fff8f3;color:var(--dark);text-align:center}#exd::backdrop{background:#1a0a1ecc}#exd h2{font-size:24px;margin:0 0 8px}#exd p{margin:0 0 10px;text-align:left}#exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin-bottom:16px}.ex{display:grid;grid-template-columns:repeat(7,minmax(0,32px));gap:3px;align-items:end;justify-content:center;height:78px;background:#f6ded6;border-radius:10px;padding:0 8px 6px}.ex .num{background:#fff;border-radius:6px;height:36px;line-height:36px;font-size:18px;box-shadow:0 2px 0 #26102b33}.ex .w{background:#e0313f;color:#fff}#exn{max-width:250px;margin:0 auto 14px}
 #fh{max-width:600px;margin:0 auto 10px;border:2px solid #ffb3a3;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45}#fh>b{color:#ffb3a3}#fh div b{margin-right:.7em;font-size:15px}.mark{position:absolute;z-index:3;left:50%;bottom:calc(var(--h) + 96px);margin-left:-13px;border:13px solid transparent;border-top:18px solid #ff2436;border-bottom:0;filter:drop-shadow(0 0 1.5px #fff)}
 #foe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center;max-width:600px;min-height:112px;margin:0 auto 8px}#foe .k{border-radius:12px;font-size:14px;align-self:stretch}#foe small{font-size:13px;font-weight:700;color:#b01f33}#foe .k b{font-size:18px}#foe ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}#foe li+li{margin-top:4px}
 #net{font-size:15px;text-align:center;margin-bottom:6px}#net p{margin:0}#code{font-size:19px;letter-spacing:.12em;color:#ffe08a}#net button,#join button{margin:4px}
@@ -76,7 +76,7 @@ body .c.back{background:#1c0a18;box-shadow:inset 0 0 0 2px #1c0a18,inset 0 0 0 4
 <h3>自分の番</h3><ul><li>山札から1枚引きます。</li><li>手札を1枚選んで使います。</li><li>効果がすべて終わったら、相手の番です。</li></ul>
 <h3>ダメージ</h3><p>対戦の記録では、相手のキャラを左からA〜G、自分のキャラを数字で表します。</p><p>数字と同じだけダメージを受けたキャラは表になり、効果が発動します。2ダメージで表にならなければ「3以上」とわかります。ただし、4のキツネはどれだけダメージを受けても表になりません。</p>
 <h3>友達と遊ぶ</h3><p>「友達と遊ぶ部屋を作る」を押し、招待リンクか部屋コードを友達に送ります。友達が入って、2人とも並べ終わると始まります。対戦中は2人ともこのページを開いたままにしてください。</p><h3>キャラクター</h3><p>「持ち主」は、そのキャラを並べたプレイヤーです。</p><div id="chars" class="g"></div>
-<h3>手札カード</h3><p>13種類を2枚ずつ、合計26枚使います。「端」は、伏せてあるキャラの中での端です。一度確認した相手の手札は、使われるまで見返せます。</p><div id="kinds" class="g"></div></div></section>
+<h3>手札カード</h3><p>14種類を2枚ずつ、合計28枚使います。「端」は、伏せてあるキャラの中での端です。一度確認した相手の手札は、使われるまで見返せます。</p><div id="kinds" class="g"></div></div></section>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 {
@@ -86,7 +86,7 @@ const PEAKN=[1,6,15,20,15,6,1];
 const WALL=ALL.map(a=>({a,w:1/Math.sqrt(PEAKN[a.indexOf(7)])}));
 function pick(ws){let t=0;for(const x of ws)t+=x.w;let r=Math.random()*t;for(const x of ws){r-=x.w;if(r<=0)return x.a}return ws[ws.length-1].a}
 const NAME=['','村人','占い師','霊媒師','キツネ','狂人','狩人','人狼'];
-const CARDS={punch:['パンチ','キャラ1体に2ダメージ。'],power:['全力パンチ','自分の手札を公開する。相手のキャラ1体に3ダメージ。'],drain:['吸血','相手のキャラ1体に1ダメージ。自分のキャラ1体を2回復。'],goat:['スケープゴート','相手は4以上のキャラを1体選ぶ。それに4ダメージ。'],gren:['グレラン','相手のキャラを3体選ぶ。相手はその中から2体を選んで両方に2点与える。'],push:['ダメ押し','相手のキャラ1体に1ダメージ。すでに傷ついていたら3ダメージ。'],curse:['イレカエール','相手のダメージを受けている2体のダメージを入れ替える。'],pinch:['挟み撃ち','相手の両端のキャラ2体に2ダメージずつ。'],reck:['捨て身','自分のキャラ1体に2ダメージ。相手のキャラ1体に3ダメージ。'],cliff:['崖っぷち','相手の左右の端のキャラどちらかに3ダメージ。'],sacr:['生贄','自分のキャラ1体を表にする。それが受けていたダメージを相手のキャラ1体に与える。'],thief:['強奪','相手の手札を見て1枚使用する。相手は1枚引く。'],proof:['証拠','相手の2体を選ぶ。数字が小さい方に2ダメージ。']};
+const CARDS={punch:['パンチ','キャラ1体に2ダメージ。'],power:['全力パンチ','自分の手札を公開する。相手のキャラ1体に3ダメージ。'],drain:['吸血','相手のキャラ1体に1ダメージ。自分のキャラ1体を2回復。'],goat:['スケープゴート','相手は4以上のキャラを1体選ぶ。それに4ダメージ。'],gren:['グレラン','相手のキャラを3体選ぶ。相手はその中から2体を選んで両方に2点与える。'],push:['ダメ押し','相手のキャラ1体に1ダメージ。すでに傷ついていたら3ダメージ。'],curse:['イレカエール','相手のダメージを受けている2体のダメージを入れ替える。'],pinch:['挟み撃ち','相手の両端のキャラ2体に2ダメージずつ。'],reck:['捨て身','自分のキャラ1体に2ダメージ。相手のキャラ1体に3ダメージ。'],cliff:['崖っぷち','相手の左右の端のキャラどちらかに3ダメージ。'],sacr:['生贄','自分のキャラ1体を表にする。それが受けていたダメージを相手のキャラ1体に与える。'],thief:['強奪','相手の手札を見て1枚使用する。相手は1枚引く。'],proof:['証拠','相手の2体を選ぶ。数字が小さい方に2ダメージ。'],abura:['油揚げパンチ','相手のキャラ1体に1ダメージ。それがキツネなら表にする。']};
 const COPIES=2;
 // キツネ(4)はダメージでは表にならない
 let KG=2.6,KR=2; // CPUから見たスケープゴートとグレランの価値
@@ -105,7 +105,7 @@ const face=(G,s,i)=>s===ME?'':`（${G.a[s][i]} ${NAME[G.a[s][i]]}）`;
 // 進行。選択が必要なとき {p,k,...} を、演出の区切りで {k:'ev'} を返す
 function newGame(a,seed,first){const R=rng(seed),shuf=x=>{for(let i=x.length-1;i>0;i--){const j=R()*(i+1)|0;[x[i],x[j]]=[x[j],x[i]]}return x};
  const deck=shuf(Object.keys(CARDS).flatMap(k=>Array(COPIES).fill(k)));
- const G={a,o:a.map(()=>Array(7).fill(false)),d:a.map(()=>Array(7).fill(0)),m:a.map(()=>Array(7).fill(0)),hand:[deck.splice(0,2),deck.splice(0,2)],kn:[[false,false],[false,false]],deck,dis:[],log:[],hl:[],tmp:null,played:null,win:null,rec:null,fx:[],src:null,cmp:[[],[]],big:[[],[]],pair:null,used:[null,null],turn:0,cur:first,shuf};return G}
+ const G={a,o:a.map(()=>Array(7).fill(false)),d:a.map(()=>Array(7).fill(0)),m:a.map(()=>Array(7).fill(0)),hand:[deck.splice(0,2),deck.splice(0,2)],kn:[[false,false],[false,false]],deck,dis:[],log:[],hl:[],tmp:null,played:null,win:null,rec:null,fx:[],src:null,cmp:[[],[]],big:[[],[]],nofox:[[],[]],pair:null,used:[null,null],turn:0,cur:first,shuf};return G}
 function draw1(G,p){if(!G.deck.length){if(!G.dis.length)return;G.deck=G.shuf(G.dis);G.dis=[];say(G,'捨て札を混ぜて、新しい山札にした。')}G.hand[p].push(G.deck.pop());G.kn[p].push(false)}
 // kn[p][i]＝pの手札i枚目を相手が確認済みか
 function drop(G,p,i){const c=G.hand[p].splice(i,1)[0];G.kn[p].splice(i,1);G.dis.push(c);return c}
@@ -114,7 +114,7 @@ function say(G,t){G.log.unshift(t);if(G.rec)G.rec.t.push(t)}
 function open(G,s,i,fx,quiet){if(!quiet)G.fx.push({t:'open',s,i,src:G.src});const v=G.a[s][i];G.o[s][i]=true;if(!quiet)say(G,`${at(G,s,i)}が表に！${face(G,s,i)}`);if(v===7){G.win=1-s;G.fx.push({t:'win',s,i});throw G}fx.push([s,v])}
 // 同じ側・同じ点数のダメージは1行にまとめる
 function hurt(G,list,fx,head=''){G.hl=list.map(x=>[x[0],x[1]]);const g={};for(const[s,i,n]of list){G.d[s][i]+=n;G.m[s][i]=Math.max(G.m[s][i],G.d[s][i]);(g[s+':'+n]=g[s+':'+n]||{s,n,c:[]}).c.push(i)}
- const up=list.filter(([s,i])=>!G.o[s][i]&&flips(G.a[s][i],G.d[s][i]));
+ const up=list.filter(([s,i])=>!G.o[s][i]&&(flips(G.a[s][i],G.d[s][i])||G.src==='abura'&&G.a[s][i]===4));
  G.fx.push({t:'hit',by:G.by,src:G.src,pair:G.pair,list,up});
  for(const{s,n,c}of Object.values(g)){const f=c.filter(i=>up.some(x=>x[0]===s&&x[1]===i)),names=x=>x.map(i=>tag(G,s,i)).sort().join('・');
   say(G,`${head}${side(s)}${names(c)}に${n}ダメージ`+(f.length?` → ${c.length>1?names(f)+'が':''}表に！${f.map(i=>face(G,s,i)).join('')}`:''))}
@@ -138,10 +138,11 @@ function* cardFx(G,p,c,fx){G.src=c;G.by=p;const e=1-p,ask=(who,opts,msg,x)=>choo
   for(const[s,i]of[t,u]){G.m[s][i]=Math.max(G.m[s][i],G.d[s][i]);if(flips(G.a[s][i],G.d[s][i]))open(G,s,i,fx)}break}
  case'proof':{const o=sel(G,e);t=yield*ask(p,o,'比べる1体目を選ぶ',{n:2});if(o.length<2){hurt(G,[[...t,2]],fx);break}G.hl=[t];u=yield*ask(p,o.filter(x=>x!==t),'比べる2体目を選ぶ',{n:2,first:t});
   const[lo,hi]=G.a[e][t[1]]<G.a[e][u[1]]?[t,u]:[u,t];G.cmp[e].push([lo[1],hi[1]]);G.pair=[lo,hi];say(G,`${side(e)}${[t,u].map(x=>tag(G,...x)).sort().join('・')}で小さいのは${tag(G,...lo)}`);hurt(G,[[...lo,2]],fx);G.pair=null;break}
+ case'abura':t=yield*ask(p,sel(G,e),'1ダメージを与える相手のキャラを選ぶ（キツネなら表になる）',{n:1});if(G.a[e][t[1]]!==4)G.nofox[e].push(t[1]);hurt(G,[[...t,1]],fx);break;
  case'pinch':hurt(G,ends(G,e).map(i=>[e,i,2]),fx);break;
  case'reck':t=yield*ask(p,sel(G,p),'2ダメージを受ける自分のキャラを選ぶ',{n:2});G.hl=[t];u=yield*ask(p,sel(G,e),'3ダメージを与える相手のキャラを選ぶ',{n:3});hurt(G,[[...t,2],[...u,3]],fx);break;
  case'cliff':t=yield*ask(p,ends(G,e).map(i=>[e,i]),'3ダメージを与える端のキャラを選ぶ',{n:3});hurt(G,[[...t,3]],fx);break;
- case'thief':{reveal(G,e);if(G.hand[e].length){const i=yield{p,k:'steal',opts:G.hand[e].map((_,i)=>i),msg:'相手の手札から使うカードを選ぶ'};const x=drop(G,e,i);G.fx.push({t:'steal',p,c:x});say(G,`${who(p)}は${who(e)}の「${CARDS[x][0]}」を使った。（${CARDS[x][1]}）`);yield{k:'ev'};yield*cardFx(G,p,x,fx)}else say(G,'相手の手札がないので、使えるカードはない。');draw1(G,e);say(G,`${who(e)}は1枚引いた。`);break}
+ case'thief':{reveal(G,e);if(G.hand[e].length){const i=yield{p,k:'steal',opts:G.hand[e].map((_,i)=>i),msg:'相手の手札から使うカードを選ぶ'};const x=drop(G,e,i);G.fx.push({t:'steal',p,c:x});say(G,`${who(p)}は${who(e)}の「${CARDS[x][0]}」を使った。`);if(G.rec)(G.rec.xs=G.rec.xs||[]).push(x);yield{k:'ev'};yield*cardFx(G,p,x,fx)}else say(G,'相手の手札がないので、使えるカードはない。');draw1(G,e);say(G,`${who(e)}は1枚引いた。`);break}
  case'sacr':{const o=sel(G,p).filter(([s,i])=>G.a[s][i]!==7);if(!o.length){say(G,'表にできるキャラがいないので、効果なし。');break}t=yield*ask(p,o,'表にする自分のキャラを選ぶ',{});const n=G.d[p][t[1]];G.hl=[t];open(G,p,t[1],fx);if(n){u=yield*ask(p,sel(G,e),`${n}ダメージを与える相手のキャラを選ぶ`,{n});hurt(G,[[...u,n]],fx)}}}}
 function heal(G,t,n,head=''){const[s,i]=t,k=Math.min(n,G.d[s][i]);G.d[s][i]-=k;G.fx.push({t:'heal',s,i,n:k});G.hl=[t];say(G,`${head}${at(G,s,i)}を${n>9?'最大まで':k}回復`)}
 function* charFx(G,s,v,fx){G.src='n'+v;G.by=s;
@@ -154,23 +155,25 @@ function* play(G){try{for(;;){const p=G.cur;G.turn++;G.played=null;G.rec=null;dr
    const fx=[];yield*cardFx(G,p,c,fx);yield{k:'ev'};while(fx.length){const[s,v]=fx.shift();if(v===1||v===4)continue;yield*charFx(G,s,v,fx);yield{k:'ev'}}}
   G.cur=1-p}}catch(e){if(e!==G)throw e}}
 // ---- CPU（伏せカードの中身は見ない） ----
-// 公開情報（表のカード・受けたダメージ・証拠で比べた大小・スケープゴートで選んだ4以上）に合う並びだけを残す
-function belief(G,s){return WALL.filter(({a})=>G.cmp[s].every(([l,h])=>a[l]<a[h])&&G.big[s].every(i=>a[i]>=4)&&a.every((v,i)=>G.o[s][i]?v===G.a[s][i]:!flips(v,G.m[s][i])&&!G.o[s].some((o,j)=>o&&G.a[s][j]===v)))}
+// 公開情報（表のカード・受けたダメージ・証拠で比べた大小・スケープゴートで選んだ4以上・油揚げパンチでキツネでないとわかったカード）に合う並びだけを残す
+function belief(G,s){return WALL.filter(({a})=>G.cmp[s].every(([l,h])=>a[l]<a[h])&&G.big[s].every(i=>a[i]>=4)&&G.nofox[s].every(i=>a[i]!==4)&&a.every((v,i)=>G.o[s][i]?v===G.a[s][i]:!flips(v,G.m[s][i])&&!G.o[s].some((o,j)=>o&&G.a[s][j]===v)))}
 function wolfP(ws){const p=Array(7).fill(0);let t=0;for(const x of ws){p[x.a.indexOf(7)]+=x.w;t+=x.w}return p.map(v=>v/(t||1))}
 const ent=p=>p.reduce((h,x)=>x>0?h-x*Math.log2(x):h,0);
 function mind(G,p){const e=1-p,ws=belief(G,e),P=wolfP(ws),H=ent(P),mine=G.a[p],my=belief(G,p),Q=wolfP(my)[mine.indexOf(7)],memo={};
  const atk=(i,n)=>{const key=i+':'+n;if(key in memo)return memo[key];const nd=G.d[e][i]+n,g={};let T=0;for(const x of ws){const v=x.a[i],k=flips(v,nd)?v:0;(g[k]=g[k]||[]).push(x);T+=x.w}let s=P[i]*n*1.3+(nd>=7?P[i]*80:0),h=H;for(const k in g){const q=g[k].reduce((t,x)=>t+x.w,0)/T;h-=q*ent(wolfP(g[k]));if(k==='6')s-=q*2.2;if(k==='5')s+=q}return memo[key]=s+h*1.3};
  const self=(i,n,big)=>{const v=mine[i],nd=G.d[p][i]+n,f=flips(v,nd);if(v===7)return nd>=7?-500:-n*1.6-nd*.3;const g=my.filter(x=>(!big||x.a[i]>=4)&&(f?x.a[i]===v:!flips(x.a[i],nd)));let s=-(wolfP(g)[mine.indexOf(7)]-Q)*5;if(f&&v===6)s+=2.2;if(f&&v===5)s-=1.3+(G.d[p][mine.indexOf(7)]>=6?500:0);return s};
  const cur=(t,u)=>{const one=([s,i],n)=>s===e?(n>=0?atk(i,n):P[i]*n*1.3):(n>=0?self(i,n):mine[i]===7?-n*1.6:0);const x=G.d[t[0]][t[1]],y=G.d[u[0]][u[1]];return one(t,y-x)+one(u,x-y)};
+ const abu=i=>{const nd=G.d[e][i]+1,g={};let T=0;for(const x of ws){const v=x.a[i],k=v===4||flips(v,nd)?v:0;(g[k]=g[k]||[]).push(x);T+=x.w}let s=P[i]*1.3+(nd>=7?P[i]*80:0),h=H;for(const k in g){const q=g[k].reduce((t,x)=>t+x.w,0)/T;h-=q*ent(wolfP(g[k]));if(k==='6')s-=q*2.2;if(k==='5')s+=q;if(k==='4')s+=q*.8}return s+h*1.3};
  const two=(i,j)=>{const g={};let T=0,sc=0,h=H;for(const x of ws){const l=x.a[i]<x.a[j]?i:j,v=x.a[l],k=l+':'+(flips(v,G.d[e][l]+2)?v:0);(g[k]=g[k]||[]).push(x);T+=x.w}for(const k in g){const q=g[k].reduce((t,x)=>t+x.w,0)/T;h-=q*ent(wolfP(g[k]));if(k.endsWith(':6'))sc-=q*2.2;if(k.endsWith(':5'))sc+=q}return sc+h*1.3};
  const mx=a=>a.length?Math.max(...a):-5,E=closed(G,e),M=closed(G,p);const A=n=>mx(E.map(i=>atk(i,n)));
  const heal=(i,n=2)=>{const k=Math.min(n,G.d[p][i]);return mine[i]===7?(G.d[p][i]>3?1+k*.6:.3+k*.1):k*.15};
  const sac=i=>mine[i]===7?-500:(G.d[p][i]?A(G.d[p][i]):0)+self(i,20);
- const val=c=>{switch(c){case'punch':return A(2);case'power':return A(3)-.3;case'drain':return A(1)+(G.d[p][mine.indexOf(7)]>3?2.4:.4);case'goat':return KG;case'gren':return KR;case'push':return mx(E.map(i=>atk(i,G.d[e][i]?3:1)));case'curse':{const o=E.map(i=>[e,i]).filter(([s,i])=>G.d[s][i]);let b=-.5;for(const t of o)for(const u of o)if(t!==u)b=Math.max(b,cur(t,u));return b}case'proof':{if(E.length<2)return A(2);let b=-9;E.forEach((i,k)=>E.slice(k+1).forEach(j=>{b=Math.max(b,two(i,j))}));return b}case'pinch':return ends(G,e).reduce((s,i)=>s+atk(i,2),0);case'reck':return A(3)+mx(M.map(i=>self(i,2)));case'cliff':return mx(ends(G,e).map(i=>atk(i,3)));case'sacr':return mx(M.map(sac));case'thief':{const k=Object.keys(CARDS).filter(x=>x!=='thief').map(val),avg=k.reduce((a,b)=>a+Math.max(b,-1),0)/k.length;return mx(G.hand[e].map((x,i)=>G.kn[e][i]?(x==='thief'?avg:val(x)):avg))+.4}}};
- return{two,atk,self,cur,heal,sac,val,e}}
+ const val=c=>{switch(c){case'punch':return A(2);case'power':return A(3)-.3;case'drain':return A(1)+(G.d[p][mine.indexOf(7)]>3?2.4:.4);case'goat':return KG;case'gren':return KR;case'push':return mx(E.map(i=>atk(i,G.d[e][i]?3:1)));case'curse':{const o=E.map(i=>[e,i]).filter(([s,i])=>G.d[s][i]);let b=-.5;for(const t of o)for(const u of o)if(t!==u)b=Math.max(b,cur(t,u));return b}case'abura':return mx(E.map(abu));case'proof':{if(E.length<2)return A(2);let b=-9;E.forEach((i,k)=>E.slice(k+1).forEach(j=>{b=Math.max(b,two(i,j))}));return b}case'pinch':return ends(G,e).reduce((s,i)=>s+atk(i,2),0);case'reck':return A(3)+mx(M.map(i=>self(i,2)));case'cliff':return mx(ends(G,e).map(i=>atk(i,3)));case'sacr':return mx(M.map(sac));case'thief':{const k=Object.keys(CARDS).filter(x=>x!=='thief').map(val),avg=k.reduce((a,b)=>a+Math.max(b,-1),0)/k.length;return mx(G.hand[e].map((x,i)=>G.kn[e][i]?(x==='thief'?avg:val(x)):avg))+.4}}};
+ return{abu,two,atk,self,cur,heal,sac,val,e}}
 function decide(G,r,noise){const p=r.p,m=mind(G,p);const score=o=>{
  if(r.k==='card')return m.val(G.hand[p][o]);if(r.k==='steal')return m.val(G.hand[m.e][o]);
  const[s,i]=o;if(r.heal)return m.heal(i,r.heal);if(r.card==='curse'){if(r.first)return m.cur(r.first,o);return Math.max(...r.opts.filter(x=>x!==o).map(x=>m.cur(o,x)))}
+ if(r.card==='abura')return m.abu(i);
  if(r.card==='proof'&&r.opts.length+(r.first?1:0)>1)return r.first?m.two(r.first[1],i):Math.max(...r.opts.filter(x=>x!==o).map(x=>m.two(i,x[1])));
  if(r.card==='sacr'&&s===p)return m.sac(i);if(r.card==='push')return m.atk(i,G.d[s][i]?3:1);const n=r.n+(G.tmp&&G.tmp.s===s?G.tmp.n[i]:0);return s===p?m.self(i,n,r.card==='goat'):m.atk(i,n)};
  let b=0,bv=-1e9;r.opts.forEach((o,i)=>{const v=score(o)+Math.random()*noise;if(v>bv){bv=v;b=i}});return b}
@@ -202,6 +205,7 @@ const HART={
  gren:'<path fill="#4d7a4a" stroke="#34183a" stroke-width="2" d="M14 36Q14 20 28 20T42 36T28 54T14 36Z"/><path d="M28 21V53M15 32H41M15 42H41" stroke="#34183a" stroke-width="1.500"/><rect x="22" y="11" width="12" height="9" rx="2" fill="#59546b"/><path d="M34 13Q48 14 46 32" stroke="#59546b" stroke-width="4" fill="none"/><circle cx="16" cy="13" r="5" fill="none" stroke="#d9a514" stroke-width="3"/>',
  push:hood(17,26,1.080)+'<path fill="#e0313f" d="M24 3H36V13H44L30 25L16 13H24Z"/><path d="M8 30L4 26M52 30L56 26" stroke="#e0313f" stroke-width="3" stroke-linecap="round"/>',
  curse:'<path d="M15 20Q30 4 45 18" fill="none" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/><path fill="#2a9d8f" d="M50 9L51 26L36 21Z"/><path d="M45 42Q30 58 15 44" fill="none" stroke="#c23a86" stroke-width="5" stroke-linecap="round"/><path fill="#c23a86" d="M10 53L9 36L24 41Z"/><circle cx="16" cy="29" r="10" fill="#34183a" stroke="#fff" stroke-width="2"/><circle cx="44" cy="33" r="10" fill="#e0313f" stroke="#fff" stroke-width="2"/><path d="M12 29H20M40 33H48M44 29V37" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ abura:'<g transform="rotate(-8 30 34)">'+fist(13,15,1.200,SK)+'</g><path fill="#e8a33d" stroke="#34183a" stroke-width="2.500" stroke-linejoin="round" d="M8 30Q9 14 22 9Q36 4 48 11Q55 17 53 31Q46 27 39 31Q32 26 25 31Q17 27 8 30Z"/><path fill="#f7cf7c" d="M13 24Q15 15 25 12Q36 9 45 14Q36 14 27 17Q18 19 13 24Z"/><path d="M24 21l4 1M35 18l4 1M42 23l3 1" stroke="#b8741f" stroke-width="2" stroke-linecap="round"/>',
  proof:'<path d="M38 38L54 54" stroke="#6b3f22" stroke-width="8" stroke-linecap="round"/><circle cx="25" cy="25" r="19" fill="#d8f3f8" stroke="#34183a" stroke-width="4"/><g fill="#59546b"><path d="M25 25Q33 27 32 33Q29 37 25 34Q21 37 18 33Q17 27 25 25Z"/><ellipse cx="16" cy="23" rx="2.800" ry="3.800"/><ellipse cx="22" cy="17" rx="2.800" ry="4"/><ellipse cx="29" cy="17" rx="2.800" ry="4"/><ellipse cx="35" cy="23" rx="2.800" ry="3.800"/></g><path d="M12 19Q15 12 21 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
  pinch:hood(20,17,.850)+'<path fill="#e0313f" d="M0 24H8V16L19 29L8 42V34H0ZM60 24H52V16L41 29L52 42V34H60Z"/>',
  reck:star(43,30,16,'#ffb347')+'<path d="M3 20H14M1 30H12M3 40H14" stroke="#c23a86" stroke-width="3.500" stroke-linecap="round"/><circle cx="35" cy="26" r="10" fill="#ffd2b0"/><path fill="#e0313f" d="M27 20Q36 12 45 21L44 25Q36 20 27 24Z"/><path fill="#3f6b57" d="M12 48Q14 32 30 34L38 42L30 54Z"/><path d="M37 28l5 1" stroke="#34183a" stroke-width="2.500"/>',
@@ -226,12 +230,14 @@ function nextRound(){S.round++;S.a=[null,null];S.dec=[];S.ph='set';draft=pick(WA
  if(S.next&&S.next.round===S.round){S.a[1-ME]=S.next.a[1-ME]}S.next=null;if(conn)setCs('あいてとつながっています。');save();sync();draw()}
 const good=()=>ALL.some(x=>x.join()===draft.join());
 function ready(){if(!good())return;from=null;S.a[ME]=[...draft];if(!S.net)S.a[1]=pick(WALL);S.ph='wait';save();sync();if(both())start();else draw()}
-function take(r){if(!r.done){req=r.value;return}req=null;S.ph='over';if(S.sc!==S.round){S.sc=S.round;S.w[G.win]++}save()}
+let rev=true; // 決着後、残りの伏せカードも見せているか
+function showRest(k){if(S.ph!=='over'||rev||S.seed+':'+S.round!==k)return;const F=1-ME,L=closed(G,F);rev=true;draw();if(calm.matches)return;L.forEach((i,n)=>{cover(F,i,150+n*130);setTimeout(()=>flipFx(F,i),150+n*130)})}
+function take(r){if(!r.done){req=r.value;return}req=null;S.ph='over';rev=false;setTimeout(showRest,3700,S.seed+':'+S.round);if(S.sc!==S.round){S.sc=S.round;S.w[G.win]++}save()}
 function start(){clearTimeout(timer);S.ph='play';G=newGame(S.a.map(x=>[...x]),S.seed+S.round*7919|0,firstOf());it=play(G);pos=0;let r=it.next();
- while(!r.done&&pos<S.dec.length)r=r.value.k==='ev'?it.next():it.next(S.dec[pos++]);if(S.dec.length)G.fx=[];take(r);run()}
+ while(!r.done&&pos<S.dec.length)r=r.value.k==='ev'?it.next():it.next(S.dec[pos++]);if(S.dec.length)G.fx=[];take(r);if(S.ph==='over')rev=true;run()}
 let rung='';
-function run(){clearTimeout(timer);selC=null;draw();if(S.ph==='play'&&req&&req.k==='card'&&req.p===ME&&rung!==S.seed+':'+S.round+':'+G.turn){rung=S.seed+':'+S.round+':'+G.turn;snd('turn')}const q=G.fx;G.fx=[];q.forEach((e,i)=>setTimeout(playFx,q[0].t==='hit'&&i?620*i:240*i,e));if(!req)return;
- if(req.k==='ev')timer=setTimeout(()=>{take(it.next());run()},G.played&&G.played[0]!==ME?1700:1100);
+function run(){clearTimeout(timer);selC=null;draw();if(S.ph==='play'&&req&&req.k==='card'&&req.p===ME&&rung!==S.seed+':'+S.round+':'+G.turn){rung=S.seed+':'+S.round+':'+G.turn;snd('turn')}const q=G.fx;G.fx=[];G.fx1=q.some(e=>e.t==='use'||e.t==='steal');q.forEach((e,i)=>setTimeout(playFx,q[0].t==='hit'&&i?620*i:240*i,e));if(!req)return;
+ if(req.k==='ev')timer=setTimeout(()=>{take(it.next());run()},G.played&&G.played[0]!==ME?(G.fx1?1900:1500):1100);
  else if(pos<S.dec.length)timer=setTimeout(()=>{const d=S.dec[pos];if(!(d>=0&&d<req.opts.length))return setCs('データが食い違いました。2人ともページを読み込み直してください。');pos++;take(it.next(d));run()},500);
  else if(!S.net&&req.p===1)timer=setTimeout(()=>answer(decide(G,req,lv?2.5:.05)),900)}
 function answer(i){S.dec.push(i);pos++;save();sync();take(it.next(i));run()}
@@ -239,7 +245,7 @@ const mine=()=>S.ph==='play'&&req&&req.k!=='ev'&&req.p===ME&&pos===S.dec.length;
 
 // ---- 画面 ----
 function cards(el,p){const me=p===ME,set=S.ph==='set'||S.ph==='wait',fr=me&&S.ph==='set'?from:null,over=S.ph==='over',a=set?(me?S.a[ME]||draft:Array(7).fill(0)):G.a[p];
- el.innerHTML=a.map((n,i)=>{const op=!set&&G.o[p][i],show=me||op||over,oi=mine()&&req.k==='char'?req.opts.findIndex(o=>o[0]===p&&o[1]===i):-1,can=set?me&&S.ph==='set':oi>=0,hl=!set&&G.hl.some(x=>x[0]===p&&x[1]===i),h=show?6+(n-1)*8:24,d=set?0:G.d[p][i],t=!set&&G.tmp&&G.tmp.s===p?G.tmp.n[i]:0;
+ el.innerHTML=a.map((n,i)=>{const op=!set&&G.o[p][i],show=me||op||over&&rev,oi=mine()&&req.k==='char'?req.opts.findIndex(o=>o[0]===p&&o[1]===i):-1,can=set?me&&S.ph==='set':oi>=0,hl=!set&&G.hl.some(x=>x[0]===p&&x[1]===i),h=show?6+(n-1)*8:24,d=set?0:G.d[p][i],t=!set&&G.tmp&&G.tmp.s===p?G.tmp.n[i]:0;
   return `<div class="slot" style="--h:${h}px">${fr===i?'<i class="mark" aria-hidden="true"></i>':''}<button data-i="${set?i:oi}" ${can?'':'disabled'} class="c ${show?'':'back'} ${can?'can':''} ${hl?'hl':''} ${can&&!set||fr!==null&&fr!==i?'tgt':''} ${fr===i?'sel':''} ${op?'open':''} ${show&&n===7?'wolf':''}" aria-label="${me?'':'ABCDEFG'[i]+' '}${show?n+' '+NAME[n]+' '+EFF[n]:'伏せカード'} ダメージ${d}">${show?`<span class="num">${n}</span>${svg(ART[n])}`:BACK}</button>${(d||t)&&!op?`<span class="dmg ${t?'tmp':''}">${d+t}</span>`:''}</div>`}).join('');}
 const kc=(c,x)=>`<button class="k ${x.sel?'sel':''}" data-i="${x.i}" ${x.can?'':'disabled'}>${hsvg(c)}<b>${CARDS[c][0]}</b>${CARDS[c][1]}${x.kn?`<small>${FOE}が確認済み</small>`:''}</button>`;
 function draw(){const F=1-ME;cards($('oc'),F);$('ol').hidden=S.ph!=='play'&&S.ph!=='over';cards($('mc'),ME);
@@ -260,7 +266,7 @@ function draw(){const F=1-ME;cards($('oc'),F);$('ol').hidden=S.ph!=='play'&&S.ph
  $('rnd').hidden=!(S.ph==='set'&&S.round>=0);
  const kn=S.ph==='play'?G.hand[F].filter((_,i)=>G.kn[F][i]):[];$('fh').hidden=!kn.length;$('fh').innerHTML=`<b>確認した${FOE}の手札</b>`+kn.map(c=>`<div class="kr">${hsvg(c)}<span><b>${CARDS[c][0]}</b>${CARDS[c][1]}</span></div>`).join('')+(kn.length&&kn.length<G.hand[F].length?`<div>ほか${G.hand[F].length-kn.length}枚は未確認</div>`:'');
  $('bad').hidden=!(S.ph==='set'&&S.round>=0&&!good());
- const u=(S.ph==='play'||S.ph==='over')&&G.used[F];$('foe').hidden=!u;if(u)$('foe').innerHTML=`<div class="k"><small>${FOE}が使ったカード</small>${hsvg(u.c)}<b>${CARDS[u.c][0]}</b>${CARDS[u.c][1]}</div><ul>${u.t.map(t=>`<li>${t}</li>`).join('')||'<li>効果を処理しています…</li>'}</ul>`;
+ const u=(S.ph==='play'||S.ph==='over')&&G.used[F];$('foe').hidden=!u;if(u){const x=u.xs&&u.xs[u.xs.length-1],c=x||u.c;$('foe').innerHTML=`<div class="k"><small>${FOE}が使ったカード</small>${x?`<div class="via">${hsvg(u.c)}<span><b>${CARDS[u.c][0]}</b>あなたの手札から使った<br>↓</span></div>`:''}${hsvg(c)}<b>${CARDS[c][0]}</b>${CARDS[c][1]}</div><ul>${u.t.map(t=>`<li>${t}</li>`).join('')||'<li>効果を処理しています…</li>'}</ul>`}
  $('msg').textContent=m;$('acts').innerHTML=act;$('hand').innerHTML=hand;drawTip()}
 // 自分のキャラの効果表示：マウスは重ねたとき、タッチはタップしたとき
 let tipI=null;
@@ -289,13 +295,13 @@ $('exs').innerHTML=EX.map(exRow).join('');$('exn').innerHTML=exRow(NG);
 $('exb').onclick=()=>{setTip(null);$('exd').showModal()};$('exc').onclick=()=>$('exd').close();$('exd').onclick=e=>{if(e.target===$('exd'))$('exd').close()};
 
 // ---- 通信（PeerJS） ----
-const PREFIX='akazukin-jinro-v5-',OPT=window.PEER_OPTS;
+const PREFIX='akazukin-jinro-v6-',OPT=window.PEER_OPTS;
 let peer=null,conn=null,code='',beat=0,retry,gone=false,tok;
 const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(s().getItem(k));v===null?s().removeItem(k):s().setItem(k,JSON.stringify(v))}catch(e){return null}};
 const ses=()=>sessionStorage,loc=()=>localStorage;
 const setCs=t=>{$('cs').textContent=t};
 const link=()=>location.href.split('#')[0]+'#'+code;
-function save(){if(!S.net||S.round<0)return;const x={S,ME,code,tok,at:Date.now()};store(ses,'akz5',x);if(ME===0)store(loc,'akz5-host',x)}
+function save(){if(!S.net||S.round<0)return;const x={S,ME,code,tok,at:Date.now()};store(ses,'akz6',x);if(ME===0)store(loc,'akz6-host',x)}
 function sync(){if(S.net&&S.round>=0&&conn&&conn.open)conn.send({t:'state',s:{round:S.round,seed:S.seed,first:S.first,a:S.a,dec:S.dec,w:S.w,sc:S.sc}})}
 const okA=a=>a===null||Array.isArray(a)&&ALL.some(x=>x.join()===a.join());
 const okS=s=>s&&[s.round,s.seed,s.first,s.sc].every(Number.isInteger)&&Array.isArray(s.a)&&s.a.length===2&&s.a.every(okA)&&Array.isArray(s.dec)&&s.dec.length<5000&&s.dec.every(Number.isInteger)&&Array.isArray(s.w)&&s.w.length===2&&s.w.every(Number.isInteger);
@@ -330,7 +336,7 @@ function dial(){const old=peer;peer=null;try{old&&old.destroy()}catch(e){}const 
 function host(){if(!lib())return;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';code=Array.from({length:6},()=>A[Math.random()*A.length|0]).join('');online(0);S=base(true,rnd(),+(Math.random()<.5));save();openRoom();draw()}
 function join(c){if(!lib())return;code=c;tok=Math.random().toString(36).slice(2);online(1);S=base(true,0,0);S.round=-1;S.ph='wait';setCs('接続しています…');draw();dial()}
 function resume(x,fall){if(!lib())return;code=x.code;tok=x.tok;online(x.ME);S=x.S;if(S.a[ME])draft=[...S.a[ME]];if(both())start();else{S.ph=S.a[ME]?'wait':'set';draw()}if(ME)dial();else openRoom(fall)}
-function leave(){stop();store(ses,'akz5',null);if(ME===0)store(loc,'akz5-host',null);history.replaceState(null,'',location.pathname+location.search);newCpu()}
+function leave(){stop();store(ses,'akz6',null);if(ME===0)store(loc,'akz6-host',null);history.replaceState(null,'',location.pathname+location.search);newCpu()}
 setInterval(()=>{if(!S.net||!conn)return;if(conn.open)conn.send({t:'ping'});if(Date.now()-beat>16000)lost()},4000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!S.net)return;if(peer&&!peer.destroyed&&peer.disconnected)peer.reconnect();if(ME===1&&!(conn&&conn.open))again()});
 $('host').onclick=host;
@@ -430,15 +436,18 @@ function winFx({s,i}){const won=s!==ME,b=$('fx'),W=innerWidth,H=innerHeight,cx=W
  const d=document.createElement('div');d.className='fxd '+(won?'won':'');d.innerHTML=(won?'':`<svg class="claw" viewBox="0 0 300 300">${[0,1,2].map(k=>`<path style="animation-delay:${.15+k*.09}s" d="M${70+k*62} 20Q${100+k*62} 150 ${40+k*62} 285Q${78+k*62} 160 ${70+k*62} 20Z" fill="#e0313f" stroke="#fff" stroke-width="4"/>`).join('')}</svg>`)+`<div class="wolf">${svg(ART[7])}</div><b class="num">${won?'人狼を見つけた！':'見つかった！'}</b>`;b.append(d);
  snd(won?'win':'lose');quake(9);if(won)for(let k=0;k<26;k++)wait(()=>put(TWK(['#ffcf4a','#ff7a94','#fff8f3','#9fe3f0'][k%4]),scrollX+Math.random()*W,scrollY+20,26,[{transform:'translateY(-40px)'},{transform:`translateY(${H*.8}px) rotate(400deg)`,opacity:0}],1300),k*45);
  wait(()=>d.remove(),2300)}
+// 使ったカードを、名前と効果つきで大きく見せる。相手のカードは長めに出す
+function announce(p,c,label,a,spin){const m=mid($('mid')),y=Math.max(scrollY+120,Math.min(m[1],scrollY+innerHeight-130)),dx=a[0]-m[0],dy=a[1]-y;
+ put(`<div class="ann ${p===ME?'':'foe'}"><small>${label}</small>${svg(HART[c])}<b>${CARDS[c][0]}</b><span>${CARDS[c][1]}</span></div>`,m[0],y,250,[{transform:`translate(${dx}px,${dy}px) scale(.2) rotate(${spin?-300:-12}deg)`},{transform:'scale(1.080) rotate(2deg)',offset:.2},{transform:'none',offset:.28},{transform:'none',offset:.86},{transform:'scale(.8)',opacity:0}],p===ME?1050:1750,{cls:'fxc'})}
 const EV={
- use({p,c}){const a=org(p),m=[innerWidth/2+scrollX,(a[1]+mid($('mid'))[1])/2];snd('use');put(`<div class="plate">${svg(HART[c])}<b>${CARDS[c][0]}</b></div>`,m[0],m[1],150,[{transform:`translateY(${(a[1]-m[1])*.7}px) scale(.3) rotate(-10deg)`},{transform:'scale(1.120) rotate(3deg)',offset:.25},{transform:'scale(1)',offset:.75},{transform:'scale(.7)',opacity:0}],1000)},
+ use({p,c}){const a=org(p);snd('use');announce(p,c,p===ME?'あなたが使った':FOE+'が使った',a)},
  hit:hitFx,open:openFx,win:e=>wait(()=>winFx(e),500),
  heal({s,i,n}){const[x,y]=cen(s,i);snd('heal');[-18,0,18].forEach((d,k)=>put(HEART,x+d,y+20,28,[{transform:'scale(.3)'},{transform:'translateY(-46px) scale(1)',offset:.7},{transform:'translateY(-64px)',opacity:0}],800,{delay:k*90}));number(x,y-14,'+'+n,'#2f9e6b')},
  swap({a,b,x,y}){const A=cen(...a),B=cen(...b);snd('swap');[A,B].forEach(c=>pop(svg(HART.curse),c[0],c[1],80,900));[[A,B,x],[B,A,y]].forEach(([p,q,n],k)=>fly(`<b class="num ball">${n}</b>`,p,q,46,620,{arc:k?-50:50,delay:120,ease:'ease-in-out'}));wait(()=>[A,B].forEach(c=>bits(c[0],c[1],TWK('#7fd6c9'),5,50)),740)},
- steal({p,c}){const a=org(1-p),b=org(p);snd('steal');fly(`<div class="plate">${svg(HART[c])}<b>${CARDS[c][0]}</b></div>`,a,b,120,620,{arc:-30,spin:360,ease:'cubic-bezier(.6,-.3,.4,1)'})},
+ steal({p,c}){snd('steal');announce(p,c,p===ME?`${FOE}の手札から使った`:'あなたの手札から使った',org(1-p),true)},
  see({s}){const i=G.a[s].indexOf(2),[x,y]=cen(s,i);snd('see');put('<svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="36" fill="#9fe3f0" stroke="#34183a" stroke-width="4"/><circle cx="37" cy="33" r="9" fill="#fff"/><path d="M26 86Q50 72 74 86L70 95H30Z" fill="#6a4bb0" stroke="#34183a" stroke-width="4"/></svg>',x,y-20,110,[{transform:'scale(.2)'},{transform:'scale(1.100)',offset:.3},{transform:'scale(1)',offset:.75},{transform:'scale(1.200)',opacity:0}],1000);bits(x,y-24,TWK('#fff1c9'),7,80)}};
 function playFx(e){if(S.ph!=='play'&&S.ph!=='over')return;if(calm.matches){const n={hit:e.src==='gren'?'boom':'pow',win:e.s!==ME?'win':'lose',open:'flip'}[e.t]||e.t;snd(n);return}try{EV[e.t](e)}catch(x){console.error(x)}}
-function boot(){newCpu();const c=location.hash.slice(1).toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const s=store(ses,'akz5'),h=store(loc,'akz5-host');
+function boot(){newCpu();const c=location.hash.slice(1).toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const s=store(ses,'akz6'),h=store(loc,'akz6-host');
  if(s&&s.code===c)resume(s);else if(h&&h.code===c)resume(h,true);else join(c)}
 window.addEventListener('hashchange',()=>{const c=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{6}$/.test(c)&&c!==code){stop();boot()}});
 boot();
