@@ -1,55 +1,74 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><title>あかずきん人狼</title>
-<meta name="description" content="山なりに伏せた1〜7のキャラカードを手札で攻撃し、相手の人狼を先に見つける2人用カードゲーム。">
-<meta property="og:title" content="あかずきん人狼">
-<meta property="og:description" content="山なりに伏せた1〜7のキャラカードを手札で攻撃し、相手の人狼を先に見つける2人用カードゲーム。">
+<html lang="ja"><head><meta charset="utf-8"><title>氷山人狼</title>
+<meta name="description" content="氷山の頂上にいる相手の人狼を、手札カードで攻撃して先に倒す2人用カードゲーム。">
+<meta property="og:title" content="氷山人狼">
+<meta property="og:description" content="氷山の頂上にいる相手の人狼を、手札カードで攻撃して先に倒す2人用カードゲーム。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#34183a;--deep:#26102b;--ink:#fff3ee;--red:#e0313f;--card:#fff8f3;--dark:#34183a;--soft:#e9c3cb;--pink:#ffb3a3}
+:root{color-scheme:dark;--bg:#17406b;--deep:#0f2c50;--ink:#f4fbff;--red:#e0313f;--card:#f7fcff;--dark:#14284a;--soft:#c4dff0;--pink:#8fd0ee}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
 h1,h2,.num{font-family:"Dela Gothic One","Zen Maru Gothic",sans-serif;font-weight:400;line-height:1.1}
-button,select{font-family:inherit;font-weight:700;font-size:16px;min-height:44px;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;background:#5b3160;color:var(--ink)}
+button,select{font-family:inherit;font-weight:700;font-size:16px;min-height:44px;border:0;border-radius:12px;padding:8px 16px;cursor:pointer;background:#2d5f94;color:var(--ink)}
 button.go{background:var(--red);color:#fff}button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}[hidden]{display:none!important}
 .in{max-width:760px;margin:auto;padding-inline:16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#sky{position:relative;background:linear-gradient(#e8636b,#ff9e86 45%,#ffc9a3);color:var(--dark);overflow:hidden}
+body.home>section:not(#home),body.home #coach{display:none}body:not(.home) #home{display:none}
+#home{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;background:linear-gradient(#2f6fa8,#8cc8e8 45%,#e3f5fc 72%);color:#fff;display:flex;flex-direction:column;align-items:center;padding:clamp(18px,4vh,44px) 16px clamp(18px,4vh,40px)}
+#home>svg{position:absolute;inset:auto 0 0;width:100%;height:58%}
+#art{position:relative;width:min(100%,62vh,560px);flex:0 1 auto;margin-top:auto}#art svg{display:block;width:100%;overflow:visible}
+#lead{position:relative;margin:8px 0 0;font-weight:700;font-size:clamp(15px,4vw,19px);text-align:center;background:#14284ae0;border-radius:99px;padding:5px 18px}
+#home h1{flex:none;position:relative;font-size:clamp(38px,min(10.5vw,11vh),80px);margin:-15% 0 0;text-align:center;-webkit-text-stroke:12px #14284a;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #14284a)}
+#cast{position:relative;display:flex;justify-content:center;width:min(100%,560px);margin-top:clamp(8px,2.5vh,26px);padding-top:10px}#cast svg{width:16.6%;display:block;margin-bottom:-2px}
+.menu{position:relative;width:min(100%,560px);display:grid;grid-template-columns:1fr 1fr;gap:12px}.menu[hidden]{display:none}
+.menu button{min-height:74px;font:400 clamp(20px,5.4vw,27px)/1.2 "Dela Gothic One","Zen Maru Gothic",sans-serif;border:4px solid #14284a;border-radius:18px;box-shadow:0 6px 0 #14284a;background:#f7fcff;color:var(--dark);transition:transform .1s}
+.menu button:hover{transform:translateY(-2px)}.menu button:active{transform:translateY(4px);box-shadow:0 2px 0 #14284a}
+.menu .wide{grid-column:1/-1}#gotut{background:#ffcf4a}#gocpu,#host{background:var(--red);color:#fff}#goon{background:#2a7f77;color:#fff}
+#cin{min-height:64px;width:100%;font:700 20px "Zen Maru Gothic",sans-serif;border:4px solid #14284a;border-radius:18px;padding:8px 14px;background:#f7fcff;color:var(--dark);text-transform:uppercase}
+.menu #cin{width:100%;min-height:74px;border:4px solid #14284a;border-radius:18px;font-size:20px}#online p{margin:0;grid-column:1/-1;font-weight:700;text-align:center;background:#14284ad9;border-radius:12px;padding:8px 12px;white-space:pre-line}#onmsg:empty{display:none}.menu #onback{min-height:50px;font-size:18px}
+</style>
+<section id="home"><svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#bfe2f3" d="M0 300V120L60 70L120 95L170 60L250 300ZM540 300L620 58L670 88L720 40L800 110V300Z"/></svg>
+<div id="art" aria-hidden="true"></div><h1>氷山人狼</h1><p id="lead">氷山の頂上にいる人狼を倒そう</p><div id="cast" aria-hidden="true"></div>
+<div class="menu" id="homemenu"><button class="wide" id="gotut">チュートリアル</button><button id="gocpu">CPU戦</button><button id="goon">オンライン</button></div>
+<div class="menu" id="online" hidden><p>部屋を作って招待リンクを送るか、友達の部屋コードを入れてください。</p><button class="wide" id="host">部屋を作る</button><input id="cin" maxlength="6" autocomplete="off" aria-label="部屋コード" placeholder="部屋コード"><button id="enter">入る</button><p id="onmsg" role="alert"></p><button class="wide" id="onback">戻る</button></div></section>
+<style>
+#sky{position:relative;background:linear-gradient(#8ccbea,#c9e9f7 55%,#eaf8fd);color:var(--dark);overflow:hidden}
 #sky>svg{position:absolute;inset:auto 0 0;width:100%;height:78%}
 #sky .in{position:relative;padding-block:14px 10px}
 .top{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}h1{font-size:clamp(25px,6vw,38px);margin:0;flex:1 0 auto}
-#score{font-weight:700}#lv{background:#fff8f3;color:var(--dark)}
+#score{font-weight:700}#lv{background:#f7fcff;color:var(--dark)}
 .who{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-top:10px;font-size:15px}
 .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:600px;margin:auto}
 .slot{position:relative;height:146px}.dmg{position:absolute;z-index:2;right:-3px;bottom:calc(var(--h) - 7px);min-width:25px;height:25px;border-radius:13px;background:var(--deep);color:#fff;font:700 15px/21px "Zen Maru Gothic",sans-serif;text-align:center;border:2px solid #fff;transition:bottom .45s;pointer-events:none}.dmg.tmp{background:#8d1f2b}
-.c{position:absolute;inset:auto 0 var(--h);height:86px;padding:0;min-height:0;border-radius:9px;background:var(--card);color:var(--dark);box-shadow:0 4px 0 #26102b66;transition:bottom .45s,transform .2s;display:grid;place-items:center;overflow:hidden;width:100%}
+.c{position:absolute;inset:auto 0 var(--h);height:86px;padding:0;min-height:0;border-radius:9px;background:var(--card);color:var(--dark);box-shadow:0 4px 0 #0b214266;transition:bottom .45s,transform .2s;display:grid;place-items:center;overflow:hidden;width:100%}
 .c:disabled{opacity:1}.c .num{position:absolute;top:5px;left:0;right:0;text-align:center;font-size:22px}.c svg{position:absolute;bottom:0;width:100%;height:54px}
 .c.back{background:var(--red)}.c.back svg{height:74px}.c.can{cursor:pointer}.c.can:hover{transform:translateY(-4px)}
-.c.tgt{outline:3px dashed #fff;outline-offset:-3px}.c.sel{outline:4px solid #fff;outline-offset:-1px;transform:translateY(-6px)}.c.hl{outline:4px solid #ffe08a}.c.open{background:#ffd3c4}
+.c.tgt{outline:3px dashed #fff;outline-offset:-3px}.c.sel{outline:4px solid #fff;outline-offset:-1px;transform:translateY(-6px)}.c.hl{outline:4px solid #ffe08a}.c.open{background:#cfe7f5}
 .notes{align-items:start;padding-bottom:4px}
 .notes>div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;line-height:1.35}
-.chip{background:var(--deep);color:#fff;border-radius:6px;padding:1px 5px;white-space:nowrap}.chip.may{background:#fff8f3;color:var(--dark);white-space:normal;text-align:center}
+.chip{background:var(--deep);color:#fff;border-radius:6px;padding:1px 5px;white-space:nowrap}.chip.may{background:#f7fcff;color:var(--dark);white-space:normal;text-align:center}
 #opp .who,#opp .notes{color:var(--dark)}
 </style>
-<section id="sky"><svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#f08078" d="M0 170Q90 60 170 130T330 90T520 120T680 50T800 140V300H0Z"/><path fill="#c04f6b" d="M0 230Q130 100 250 190T470 150T650 170T800 130V300H0Z"/><path fill="#82325c" d="M0 280Q120 200 260 245T540 215T800 240V300H0Z"/></svg>
-<div class="in" id="opp"><div class="top"><h1>あかずきん人狼</h1><span id="score"></span><div id="lv" role="group" aria-label="CPUの強さ"><span>CPU</span><button data-v="1">ふつう</button><button data-v="0">つよい</button></div><label id="volw"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9z"/><path d="M15 9q3 3 0 6M18 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="range" aria-label="効果音の音量" id="vol" min="0" max="100" step="5"><span id="voln"></span></label></div>
-<div class="who"><span>あいての山</span><span id="hit0"></span></div>
+<section id="sky"><svg viewBox="0 0 800 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#b5dcef" d="M0 190L70 90L120 130L190 60L270 180L340 140L420 200H0ZM470 200L560 110L610 140L690 50L760 130L800 100V200Z"/><path fill="#8fc4e0" d="M190 60L270 180L340 140L420 200H215L205 120ZM690 50L760 130L800 100V200H700L712 120Z"/><path fill="#2f7db5" d="M0 196Q200 182 400 196T800 192V300H0Z"/><path fill="#1f5b92" d="M0 246Q200 232 400 248T800 242V300H0Z"/></svg>
+<div class="in" id="opp"><div class="top"><h1><button id="tohome" aria-label="氷山人狼 ホームに戻る">氷山人狼</button></h1><label id="volw"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9z"/><path d="M15 9q3 3 0 6M18 6q6 6 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="range" aria-label="効果音の音量" id="vol" min="0" max="100" step="5"><span id="voln"></span></label></div>
+<div class="who"><span>あいての氷山</span><span id="hit0"></span></div>
 <div class="row" id="oc"></div><div class="row" id="ol" hidden><b>A</b><b>B</b><b>C</b><b>D</b><b>E</b><b>F</b><b>G</b></div></div></section>
 <style>
-#bad{display:flex;gap:12px;align-items:center;max-width:460px;margin:12px auto 0;background:#fff8f3;color:var(--dark);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45;font-weight:700}#bad svg{width:58px;flex:none}
-#mc .slot{height:166px}#mc .tgt{outline-color:#e0313f}.c.wolf{background:#e0313f;color:#fff}#mc .c.wolf.tgt{outline-color:#fff}.k small{font-size:13px;font-weight:700;color:#b01f33}#mc .c:disabled{pointer-events:none}#tip{position:absolute;z-index:9;left:0;top:0;width:max-content;max-width:min(270px,calc(100vw - 16px));background:#fff8f3;color:var(--dark);border:3px solid #e0313f;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.45;box-shadow:0 6px 18px #0008;pointer-events:none}#tip b{display:block;font-size:17px}body.prep{display:flex;flex-direction:column}.prep #me{order:1}.prep #mid{order:2;padding-block:18px 26px}.prep #rules{order:3}.k svg{width:46px;height:46px;flex:none}#foe .k svg{width:54px;height:54px}.kr{display:flex;gap:10px;align-items:center;margin-top:5px}.kr svg{width:34px;height:34px;flex:none;background:#fff8f3;border-radius:8px;padding:2px}#kinds div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}#kinds svg{width:52px;height:52px}#volw{display:flex;align-items:center;gap:6px;font-weight:700;min-height:46px}#vol{width:96px;height:44px;margin:0;accent-color:var(--red)}#voln{min-width:1.7em;text-align:right}#score{white-space:nowrap}@media(min-width:1180px){#volw{position:absolute;z-index:3;top:14px;right:calc(50% - 50vw + 20px)}}@media(max-width:1179px){.top{display:grid;grid-template-columns:1fr auto auto}.top h1{grid-area:1/1/2/3;white-space:nowrap}#volw{grid-area:1/3;justify-self:end}#score{grid-area:2/1}#lv{grid-area:2/2/3/4;justify-self:end}}@media(max-width:400px){#vol{width:78px}#lv button{padding:6px 11px}}
-#mid{position:relative}#turn{width:max-content;margin:0 0 10px 16px;padding:5px 14px;border-radius:99px;font-weight:700;font-size:15px;background:#4a2850;color:var(--soft)}#turn.mine{background:var(--red);color:#fff}@media(min-width:840px){#turn{position:absolute;top:14px;left:max(16px,calc(50% - 424px));margin:0}}
-#me #hand{margin:0 auto 6px}#hand:empty{display:none}#fx{position:absolute;inset:0 0 auto;height:0;z-index:20;pointer-events:none}.fxi{position:absolute;pointer-events:none;will-change:transform}.fxi>svg{width:100%;height:100%;display:block;overflow:visible}.fxn{display:grid;place-items:center}.fxn .num{font-size:44px;-webkit-text-stroke:9px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #34183a55;white-space:nowrap}.ball{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--deep);color:#fff;border:3px solid #fff;font-size:22px}.plate{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:4px;background:#fff8f3;color:var(--dark);border:4px solid #34183a;border-radius:16px;box-shadow:0 6px 0 #26102b88}.plate svg{width:58%;height:auto}.plate b{font-size:15px;white-space:nowrap}
-.fxd{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#1a0a1ed9;animation:fxd 2.3s both}.fxd.won{background:#34183ab8}.fxd .wolf{width:min(46vw,210px);animation:wolf .6s .1s cubic-bezier(.3,1.7,.5,1) both}.fxd .num{position:relative;z-index:2;-webkit-text-stroke:8px #34183a;paint-order:stroke fill;font-size:clamp(28px,8vw,52px);color:#fff}.claw{position:absolute;inset:0;margin:auto;width:min(92vw,520px);z-index:1}.claw path{animation:claw .28s both ease-in}
+#bad{display:flex;gap:12px;align-items:center;max-width:460px;margin:12px auto 0;background:#f7fcff;color:var(--dark);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.45;font-weight:700}#bad svg{width:58px;flex:none}
+#mc .slot{height:166px}#mc .tgt{outline-color:#e0313f}.c.wolf{background:#e0313f;color:#fff}#mc .c.wolf.tgt{outline-color:#fff}.k small{font-size:13px;font-weight:700;color:#b01f33}#mc .c:disabled{pointer-events:none}#tip{position:absolute;z-index:9;left:0;top:0;width:max-content;max-width:min(270px,calc(100vw - 16px));background:#f7fcff;color:var(--dark);border:3px solid #e0313f;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.45;box-shadow:0 6px 18px #0008;pointer-events:none}#tip b{display:block;font-size:17px}body.prep{display:flex;flex-direction:column}.prep #me{order:1}.prep #mid{order:2;padding-block:18px 26px}.prep #rules{order:3}.k svg{width:46px;height:46px;flex:none}#foe .k svg{width:54px;height:54px}.kr{display:flex;gap:10px;align-items:center;margin-top:5px}.kr svg{width:34px;height:34px;flex:none;background:#f7fcff;border-radius:8px;padding:2px}#kinds div{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}#kinds svg{width:52px;height:52px}#volw{display:flex;align-items:center;gap:6px;font-weight:700;min-height:46px}#vol{width:96px;height:44px;margin:0;accent-color:var(--red)}#voln{min-width:1.7em;text-align:right}
+#mid{position:relative}#turn{width:max-content;margin:0 0 10px 16px;padding:5px 14px;border-radius:99px;font-weight:700;font-size:15px;background:#24507f;color:var(--soft)}#turn.mine{background:var(--red);color:#fff}@media(min-width:840px){#turn{position:absolute;top:14px;left:max(16px,calc(50% - 424px));margin:0}}
+#me #hand{margin:0 auto 6px}#hand:empty{display:none}#fx{position:absolute;inset:0 0 auto;height:0;z-index:20;pointer-events:none}.fxi{position:absolute;pointer-events:none;will-change:transform}.fxi>svg{width:100%;height:100%;display:block;overflow:visible}.fxn{display:grid;place-items:center}.fxn .num{font-size:44px;-webkit-text-stroke:9px #fff;paint-order:stroke fill;text-shadow:0 3px 0 #14284a55;white-space:nowrap}.ball{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--deep);color:#fff;border:3px solid #fff;font-size:22px}.plate{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:4px;background:#f7fcff;color:var(--dark);border:4px solid #14284a;border-radius:16px;box-shadow:0 6px 0 #0b214288}.plate svg{width:58%;height:auto}.plate b{font-size:15px;white-space:nowrap}
+.fxd{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;background:#081426d9;animation:fxd 2.3s both}.fxd.won{background:#14284ab8}.fxd .wolf{width:min(46vw,210px);animation:wolf .6s .1s cubic-bezier(.3,1.7,.5,1) both}.fxd .num{position:relative;z-index:2;-webkit-text-stroke:8px #14284a;paint-order:stroke fill;font-size:clamp(28px,8vw,52px);color:#fff}.claw{position:absolute;inset:0;margin:auto;width:min(92vw,520px);z-index:1}.claw path{animation:claw .28s both ease-in}
 @keyframes fxd{0%,100%{opacity:0}8%,82%{opacity:1}}@keyframes wolf{from{transform:scale(.1) rotate(-20deg)}}@keyframes claw{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
-body .c.back{background:#1c0a18;box-shadow:inset 0 0 0 2px #1c0a18,inset 0 0 0 4px #f03a45,0 4px 0 #26102b66}body .c.back svg{inset:0;margin:auto;width:86%;height:80%}.fxc{display:grid;place-items:center}.ann{width:250px;display:grid;justify-items:center;gap:4px;padding:0 14px 14px;background:#fff8f3;color:var(--dark);border:4px solid #34183a;border-radius:18px;box-shadow:0 8px 0 #1a0a1e99;text-align:center;overflow:hidden}.ann small{justify-self:stretch;margin:0 -14px 6px;padding:6px;background:#2a7f77;color:#fff;font-size:15px;font-weight:700}.ann.foe small{background:var(--red)}.ann svg{width:76px;height:76px}.ann b{font-size:22px;line-height:1.2}.ann span{font-size:15px;line-height:1.45}.via{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.35}#foe .k .via svg{width:34px;height:34px}#foe .k .via b{font-size:14px;display:block}#lv{display:flex;align-items:center;gap:2px;background:#fff8f3;border-radius:12px;padding:3px 3px 3px 12px;font-weight:700}#lv[hidden]{display:none}#lv span{margin-right:6px}#lv button{background:none;color:var(--dark);padding:6px 14px;border-radius:9px;min-height:40px}#lv button:hover{background:#f6ded6}#lv button[aria-pressed=true]{background:var(--red);color:#fff}#ol b{text-align:center;font-size:18px;line-height:1.3;color:#fff}#exd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 16px;background:#fff8f3;color:var(--dark);text-align:center}#exd::backdrop{background:#1a0a1ecc}#exd h2{font-size:24px;margin:0 0 8px}#exd p{margin:0 0 10px;text-align:left}#exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin-bottom:16px}.ex{display:grid;grid-template-columns:repeat(7,minmax(0,32px));gap:3px;align-items:end;justify-content:center;height:78px;background:#f6ded6;border-radius:10px;padding:0 8px 6px}.ex .num{background:#fff;border-radius:6px;height:36px;line-height:36px;font-size:18px;box-shadow:0 2px 0 #26102b33}.ex .w{background:#e0313f;color:#fff}#exn{max-width:250px;margin:0 auto 14px}
-#fh{max-width:600px;margin:0 auto 10px;border:2px solid #ffb3a3;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45}#fh>b{color:#ffb3a3}#fh div b{margin-right:.7em;font-size:15px}.mark{position:absolute;z-index:3;left:50%;bottom:calc(var(--h) + 96px);margin-left:-13px;border:13px solid transparent;border-top:18px solid #ff2436;border-bottom:0;filter:drop-shadow(0 0 1.5px #fff)}
+body .c.back{background:#0d1528;box-shadow:inset 0 0 0 2px #0d1528,inset 0 0 0 4px #f03a45,0 4px 0 #0b214266}body .c.back svg{inset:0;margin:auto;width:86%;height:80%}.fxc{display:grid;place-items:center}.ann{width:250px;display:grid;justify-items:center;gap:4px;padding:0 14px 14px;background:#f7fcff;color:var(--dark);border:4px solid #14284a;border-radius:18px;box-shadow:0 8px 0 #08142699;text-align:center;overflow:hidden}.ann small{justify-self:stretch;margin:0 -14px 6px;padding:6px;background:#2a7f77;color:#fff;font-size:15px;font-weight:700}.ann.foe small{background:var(--red)}.ann svg{width:76px;height:76px}.ann b{font-size:22px;line-height:1.2}.ann span{font-size:15px;line-height:1.45}.via{display:flex;gap:8px;align-items:center;font-size:13px;line-height:1.35}#foe .k .via svg{width:34px;height:34px}#foe .k .via b{font-size:14px;display:block}.glow{animation:glow 1.1s infinite alternate!important}@keyframes glow{from{box-shadow:0 0 0 3px #ffcf4a}to{box-shadow:0 0 0 7px #ffcf4a,0 0 26px 6px #ffcf4aaa}}#mc.glow,#oc.glow,#hand.glow{border-radius:14px}#lv{display:flex;align-items:center;gap:2px;background:#f7fcff;border-radius:12px;padding:3px 3px 3px 12px;font-weight:700}#lv[hidden]{display:none}#lv span{margin-right:6px}#lv button{background:none;color:var(--dark);padding:6px 14px;border-radius:9px;min-height:40px}#lv button:hover{background:#dcecf6}#lv button[aria-pressed=true]{background:var(--red);color:#fff}#ol b{text-align:center;font-size:18px;line-height:1.3;color:#fff}#exd{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 16px;background:#f7fcff;color:var(--dark);text-align:center}#exd::backdrop{background:#081426cc}#exd h2{font-size:24px;margin:0 0 8px}#exd p{margin:0 0 10px;text-align:left}#exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px 16px;margin-bottom:16px}.ex{display:grid;grid-template-columns:repeat(7,minmax(0,32px));gap:3px;align-items:end;justify-content:center;height:78px;background:#dcecf6;border-radius:10px;padding:0 8px 6px}.ex .num{background:#fff;border-radius:6px;height:36px;line-height:36px;font-size:18px;box-shadow:0 2px 0 #0b214233}.ex .w{background:#e0313f;color:#fff}#exn{max-width:250px;margin:0 auto 14px}
+#fh{max-width:600px;margin:0 auto 10px;border:2px solid #8fd0ee;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.45}#fh>b{color:#8fd0ee}#fh div b{margin-right:.7em;font-size:15px}.mark{position:absolute;z-index:3;left:50%;bottom:calc(var(--h) + 96px);margin-left:-13px;border:13px solid transparent;border-top:18px solid #ff2436;border-bottom:0;filter:drop-shadow(0 0 1.5px #fff)}
 #foe{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px;align-items:center;max-width:600px;min-height:112px;margin:0 auto 8px}#foe .k{border-radius:12px;font-size:14px;align-self:stretch}#foe small{font-size:13px;font-weight:700;color:#b01f33}#foe .k b{font-size:18px}#foe ul{margin:0;padding:0;list-style:none;font-size:15px;line-height:1.45}#foe li+li{margin-top:4px}
 #net{font-size:15px;text-align:center;margin-bottom:6px}#net p{margin:0}#code{font-size:19px;letter-spacing:.12em;color:#ffe08a}#net button,#join button{margin:4px}
-#join{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin-top:10px}#cin{width:9.5em;min-height:44px;font:700 16px "Zen Maru Gothic",sans-serif;border:0;border-radius:12px;padding:8px 12px;background:#fff8f3;color:var(--dark);text-transform:uppercase}
+#join{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-items:center;margin-top:10px}#cin{width:9.5em;min-height:44px;font:700 16px "Zen Maru Gothic",sans-serif;border:0;border-radius:12px;padding:8px 12px;background:#f7fcff;color:var(--dark);text-transform:uppercase}
 #mid{background:var(--deep);padding-block:12px}#msg{margin:0;font-weight:700;font-size:17px;text-align:center;min-height:3.2em;display:grid;place-items:center;white-space:pre-line}
 .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}.acts:empty{display:none}
 #hand{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;max-width:600px;margin:12px auto 0}
@@ -60,22 +79,46 @@ body .c.back{background:#1c0a18;box-shadow:inset 0 0 0 2px #1c0a18,inset 0 0 0 4
 #pile{font-size:15px;color:var(--soft);margin:6px 0}
 #log{margin:8px 0 0;padding:0;list-style:none;font-size:15px;max-height:220px;overflow:auto}#log li{padding:4px 0;border-top:1px solid #ffffff22}
 </style>
-<section id="mid"><div id="turn" hidden></div><div class="in"><div id="net" hidden><p>部屋コード <b id="code"></b><button id="copy">招待リンクをコピー</button></p><p id="cs" aria-live="polite"></p></div><div id="fh" hidden></div><div id="foe" aria-live="polite" hidden></div><p id="msg" aria-live="polite"></p><div class="acts" id="acts"></div>
-<div id="join"><button id="host">友達と遊ぶ部屋を作る</button><input id="cin" maxlength="6" autocomplete="off" aria-label="部屋コード" placeholder="部屋コード"><button id="enter">入る</button></div></div></section>
+<style>
+.top{display:flex;flex-wrap:nowrap;justify-content:space-between}.top h1{flex:none}#tohome{font:inherit;color:inherit;background:none;padding:0;border-radius:8px;min-height:46px}#tohome:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+#volw{position:static;margin-left:auto}
+.seg{display:flex;align-items:center;gap:2px;background:var(--card);color:var(--dark);border-radius:12px;padding:3px 3px 3px 12px;font-weight:700;width:max-content}.seg span{margin-right:6px}.seg button{background:none;color:var(--dark);padding:6px 13px;border-radius:9px;min-height:40px}.seg button:hover{background:#dcecf6}.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+#startrow{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}#startrow .acts{margin:0}#ordw{margin:10px auto 0}#ordg{text-align:center;margin:10px 0 0;font-weight:700}
+@media(max-width:430px){#startrow{gap:6px}#start{padding:8px 10px;font-size:15px}#lv{padding-left:8px}#lv span{margin-right:2px;font-size:14px}#lv button{padding:6px 8px;font-size:15px}}
+#bergw{position:relative;max-width:600px;margin:0 auto 26px}#berg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#bergw .row{position:relative}
+#mc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.prep #mc .can{cursor:grab}.prep #mc .slot{touch-action:pan-y;transition:transform .22s cubic-bezier(.3,1.2,.5,1)}
+#mc .slot.lift{z-index:6;transition:none}#mc .slot.lift .c{cursor:grabbing;transform:scale(1.13);box-shadow:0 14px 22px #06152c99;opacity:.96}#mc .slot.drop{transition:transform .18s ease-out}
+.jig .slot:not(.lift) .c{animation:jig .26s infinite alternate ease-in-out}.jig .slot:nth-child(2n):not(.lift) .c{animation-delay:-.13s}@keyframes jig{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.k.new{animation:drawn .55s cubic-bezier(.3,1.4,.5,1)}@keyframes drawn{from{transform:translateY(-90px) rotate(-8deg) scale(.7);opacity:0}}
+.ann{background:#dcf0ff;border-color:#1f6fb2}.ann small{background:#1f6fb2}.ann.foe{background:#ffe3e0;border-color:#b3202c}.ann.foe small{background:#c42936}#foe .k{background:#ffe3e0}
+.fxd.ordp{animation-duration:2.5s;background:#14284ae0;gap:6px}.ordp small{font-size:18px;font-weight:700;text-align:center}.ordp .num{font-size:clamp(40px,12vw,78px)}.ordp p{margin:0;font-weight:700;font-size:17px;text-align:center}
+#coach{position:fixed;inset:0;z-index:40;background:#071329;display:grid;place-items:center;padding:76px 16px 24px;overflow:auto}#coach[hidden]{display:none}
+#cobox{width:min(600px,100%);background:var(--card);color:var(--dark);border-radius:22px;padding:22px clamp(16px,4vw,28px)}#coface{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:#ffcf4a;overflow:hidden}
+#cotext{margin:0 0 18px;padding-left:1.2em;font-weight:700;font-size:clamp(17px,4.6vw,20px);line-height:1.6}#cotext li+li{margin-top:8px}#cotext li::marker{color:var(--red)}
+.cob{display:flex;gap:10px}.cob button{min-height:48px;min-width:104px}.cob button:not(.go){background:#d5e6f1;color:var(--dark)}.cob .go{margin-left:auto}
+#tutbar{position:fixed;z-index:41;top:max(10px,env(safe-area-inset-top));left:12px;display:flex;gap:8px}#tutbar button{background:var(--card);color:var(--dark);box-shadow:0 3px 10px #06152c80}body.tut .top h1{visibility:hidden}
+#lvd{border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--dark);width:min(400px,calc(100vw - 32px))}#lvd::backdrop{background:#071329cc}#lvd p{margin:0 0 18px;font-weight:700;font-size:17px;white-space:pre-line}
+</style>
+<section id="mid"><div id="turn" hidden></div><div class="in"><div id="net" hidden><p>部屋コード <b id="code"></b><button id="copy">招待リンクをコピー</button></p><p id="cs" aria-live="polite"></p></div><div id="fh" hidden></div><div id="foe" aria-live="polite" hidden></div><p id="msg" aria-live="polite"></p><div id="startrow"><div class="acts" id="acts"></div><div id="lv" class="seg" role="group" aria-label="CPUの強さ"><span>CPU</span><button data-v="1">ふつう</button><button data-v="0">つよい</button></div></div>
+<div id="ordw" class="seg" role="group" aria-label="順番" hidden><span>順番</span><button data-v="r">ランダム</button><button data-v="0">先攻</button><button data-v="1">後攻</button></div><p id="ordg" hidden>先攻・後攻は、部屋を作った人が決めます。</p>
+</div></section>
 <section id="me"><div class="in"><div id="hand"></div>
-<div class="row" id="mc"></div><div class="acts"><button id="rnd">おまかせ</button></div><div id="bad" role="alert" hidden><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 5L55 49H5Z" fill="#ffcc00" stroke="#000" stroke-width="7" stroke-linejoin="round"/><path d="M30 19V33" stroke="#000" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="42" r="3.4"/></svg><span>この並びでは始められません。<br>7から左右の端へ向かって、数字が小さくなるように並べてください。</span></div>
+<div id="bergw"><svg id="berg" viewBox="0 0 700 166" preserveAspectRatio="none" aria-hidden="true"></svg><div class="row" id="mc"></div></div><div class="acts"><button id="rnd">おまかせ</button></div><div id="bad" role="alert" hidden><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 5L55 49H5Z" fill="#ffcc00" stroke="#000" stroke-width="7" stroke-linejoin="round"/><path d="M30 19V33" stroke="#000" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="42" r="3.4"/></svg><span>この並びでは始められません。<br>7から左右の端へ向かって、数字が小さくなるように並べてください。</span></div>
 <div id="tools"><button id="exb">並び方の例</button><button id="quit" hidden>部屋を出る</button></div><p id="pile"></p><ol id="log"></ol></div></section>
 <style>
 #rules{background:var(--card);color:var(--dark);padding-block:32px 48px}#rules h2{font-size:28px;margin:0 0 12px}#rules h3{margin:24px 0 6px;font-size:18px}#rules p,#rules ul{margin:0 0 10px;max-width:42em}#rules ul{padding-left:1.3em}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 24px}#chars div{display:grid;grid-template-columns:28px 52px 1fr;gap:8px;align-items:center}#chars .num{font-size:24px;color:var(--red)}#chars svg{width:52px;height:46px}
 </style>
 <div id="fx" aria-hidden="true"></div><dialog id="exd" aria-labelledby="exh"><h2 id="exh">並び方の例</h2><p>7を頂点に、左右の端へ向かって数字が小さくなるように並べます。7は端に置いてもかまいません。</p><div id="exs"></div><p><b>できない例</b>：左側の「4、2」が、7へ向かう途中で小さくなっています。</p><div id="exn"></div><button class="go" id="exc">閉じる</button></dialog>
+<div id="tutbar" hidden><button id="costop">やめる</button><button id="coshow">説明を見る</button></div>
+<div id="coach" role="dialog" aria-modal="true" aria-label="チュートリアル" hidden><div id="cobox"><div id="coface" aria-hidden="true"></div><ul id="cotext" aria-live="polite"></ul><div class="cob"><button id="coback">戻る</button><button id="cohome">ホームへ</button><button class="go" id="conext">次へ</button><button class="go" id="cocpu">CPU戦で遊ぶ</button></div></div></div>
+<dialog id="lvd" aria-labelledby="lvt"><p id="lvt"></p><div class="cob"><button id="lvno">続ける</button><button class="go" id="lvyes">ホームに戻る</button></div></dialog>
 <div id="tip" role="status" hidden></div><section id="rules"><div class="in"><h2>遊び方</h2>
-<p>相手の人狼（7）を先に表にしたほうの勝ちです。手札でダメージを与え、表になるかどうかから数字を推理します。</p>
-<h3>準備</h3><p>1〜7を、7を頂点に左右へ小さくなるように並べて伏せます。共通の山札から2枚ずつ引きます。</p>
+<p>氷山の頂上にいる相手の人狼（7）を、先に表にして倒したほうの勝ちです。手札でダメージを与え、表になるかどうかから数字を推理します。</p>
+<h3>準備</h3><p>1〜7を、7を頂点に左右へ小さくなるように並べて伏せます。カードはドラッグで動かせます。スマホでは長押ししてから動かします。順番は、先攻・後攻・ランダムから選べます。共通の山札から2枚ずつ引きます。</p>
 <h3>自分の番</h3><ul><li>山札から1枚引きます。</li><li>手札を1枚選んで使います。</li><li>効果がすべて終わったら、相手の番です。</li></ul>
 <h3>ダメージ</h3><p>対戦の記録では、相手のキャラを左からA〜G、自分のキャラを数字で表します。</p><p>数字と同じだけダメージを受けたキャラは表になり、効果が発動します。2ダメージで表にならなければ「3以上」とわかります。ただし、4のキツネはどれだけダメージを受けても表になりません。</p>
-<h3>友達と遊ぶ</h3><p>「友達と遊ぶ部屋を作る」を押し、招待リンクか部屋コードを友達に送ります。友達が入って、2人とも並べ終わると始まります。対戦中は2人ともこのページを開いたままにしてください。</p><h3>キャラクター</h3><p>「持ち主」は、そのキャラを並べたプレイヤーです。</p><div id="chars" class="g"></div>
+<h3>友達と遊ぶ</h3><p>ホームの「オンライン」から「部屋を作る」を押し、招待リンクか部屋コードを友達に送ります。友達が入って、2人とも並べ終わると始まります。対戦中は2人ともこのページを開いたままにしてください。</p><h3>キャラクター</h3><p>「持ち主」は、そのキャラを並べたプレイヤーです。</p><div id="chars" class="g"></div>
 <h3>手札カード</h3><p>14種類を2枚ずつ、合計28枚使います。「端」は、伏せてあるキャラの中での端です。一度確認した相手の手札は、使われるまで見返せます。</p><div id="kinds" class="g"></div></div></section>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -150,9 +193,9 @@ function* charFx(G,s,v,fx){G.src='n'+v;G.by=s;
  if(v===3){const t=yield*choose(G,{p:s,k:'char',opts:sel(G,s).filter(([s,i])=>G.d[s][i]>0),msg:'霊媒師の効果：最大まで回復する自分のキャラを選ぶ',heal:99});if(t)heal(G,t,99,'霊媒師の効果：')}
  if(v===5){hurt(G,closed(G,s).map(i=>[s,i,1]),fx,'狂人の効果：')}
  if(v===6){const t=yield*choose(G,{p:s,k:'char',opts:sel(G,1-s),msg:'狩人の効果：3ダメージを与える相手のキャラを選ぶ',n:3});hurt(G,[[...t,3]],fx,'狩人の効果：')}}
-function* play(G){try{for(;;){const p=G.cur;G.turn++;G.played=null;G.rec=null;draw1(G,p);
+function* play(G){try{yield{k:'ev',start:1};for(;;){const p=G.cur;G.turn++;G.played=null;G.rec=null;draw1(G,p);
   if(G.hand[p].length){const i=yield{p,k:'card',opts:G.hand[p].map((_,i)=>i),msg:'使う手札を選ぶ'};const c=drop(G,p,i);G.played=[p,c];G.fx.push({t:'use',p,c});G.hl=[];say(G,`${who(p)}は「${CARDS[c][0]}」を使った。`);G.rec=G.used[p]={c,t:[]};yield{k:'ev'};
-   const fx=[];yield*cardFx(G,p,c,fx);yield{k:'ev'};while(fx.length){const[s,v]=fx.shift();if(v===1||v===4)continue;yield*charFx(G,s,v,fx);yield{k:'ev'}}}
+   const fx=[];yield*cardFx(G,p,c,fx);yield{k:'ev'};while(fx.length){const[s,v]=fx.shift();if(v===1||v===4||G.mute)continue;yield*charFx(G,s,v,fx);yield{k:'ev'}}}
   G.cur=1-p}}catch(e){if(e!==G)throw e}}
 // ---- CPU（伏せカードの中身は見ない） ----
 // 公開情報（表のカード・受けたダメージ・証拠で比べた大小・立候補で選んだ4以上・油揚げパンチでキツネでないとわかったカード）に合う並びだけを残す
@@ -220,73 +263,97 @@ $('kinds').innerHTML=Object.values(CARDS).map(([n,t],i)=>`<div>${hsvg(Object.key
 // ---- 状態 ----
 // S：対戦の記録。並び・乱数の種・選択の履歴(dec)だけを持ち、同じ記録からは必ず同じ対戦になる。
 // 友達対戦では、この記録を2人のブラウザで送り合う。席は 0=部屋を作った人 1=入った人（CPU戦は 1=CPU）
-let S,G,it,req,pos=0,timer,selC=null,lv=1,draft=pick(WALL),from=null;
+let TU=null; // チュートリアル中だけ値を持つ
+let S,G,it,req,pos=0,timer,selC=null,lv=1,draft=pick(WALL),dg=null,ordSel='r',newI=-1;
 const rnd=()=>Math.random()*2**31|0;
-const base=(net,seed,first)=>({net,round:0,seed,first,a:[null,null],dec:[],w:[0,0],sc:-1,ph:'set'});
-const firstOf=()=>S.first^(S.round&1);
-const both=()=>S.a[0]&&S.a[1];
-function newCpu(){ME=0;FOE='CPU';S=base(false,rnd(),+(Math.random()<.5));draw()}
-function nextRound(){S.round++;S.a=[null,null];S.dec=[];S.ph='set';draft=pick(WALL);from=null;
- if(S.next&&S.next.round===S.round){S.a[1-ME]=S.next.a[1-ME]}S.next=null;if(conn)setCs('あいてとつながっています。');save();sync();draw()}
+const base=(net,seed)=>({net,round:0,seed,ord:null,a:[null,null],dec:[],w:[0,0],sc:-1,ph:'set'});
+const firstOf=()=>S.ord; // 先攻の席。開始を押したときに決まる
+const both=()=>S.a[0]&&S.a[1]&&S.ord!==null;
+function newCpu(){ME=0;FOE='CPU';S=base(false,rnd());draw()}
+function nextRound(){S.round++;S.a=[null,null];S.dec=[];S.ord=null;S.ph='set';draft=pick(WALL);
+ if(S.next&&S.next.round===S.round){S.a[1-ME]=S.next.a[1-ME];if(ME)S.ord=S.next.ord}S.next=null;if(conn)setCs('あいてとつながっています。');save();sync();draw()}
 const good=()=>ALL.some(x=>x.join()===draft.join());
-function ready(){if(!good())return;from=null;S.a[ME]=[...draft];if(!S.net)S.a[1]=pick(WALL);S.ph='wait';save();sync();if(both())start();else draw()}
+function ready(){if(!good()||TU&&TU.n<2)return;if(TU)tutNext();if(ME===0)S.ord=TU?0:ordSel==='r'?+(Math.random()<.5):+ordSel;S.a[ME]=[...draft];if(!S.net)S.a[1]=TU?[...TA]:pick(WALL);S.ph='wait';save();sync();if(both())start();else draw()}
 let rev=true; // 決着後、残りの伏せカードも見せているか
 function showRest(k){if(S.ph!=='over'||rev||S.seed+':'+S.round!==k)return;const F=1-ME,L=closed(G,F);rev=true;draw();if(calm.matches)return;L.forEach((i,n)=>{cover(F,i,150+n*130);setTimeout(()=>flipFx(F,i),150+n*130)})}
 function take(r){if(!r.done){req=r.value;return}req=null;S.ph='over';rev=false;setTimeout(showRest,3700,S.seed+':'+S.round);if(S.sc!==S.round){S.sc=S.round;S.w[G.win]++}save()}
-function start(){clearTimeout(timer);S.ph='play';G=newGame(S.a.map(x=>[...x]),S.seed+S.round*7919|0,firstOf());it=play(G);pos=0;let r=it.next();
+function start(){clearTimeout(timer);tipI=null;S.ph='play';G=newGame(S.a.map(x=>[...x]),S.seed+S.round*7919|0,firstOf());if(TU)rig(G);it=play(G);pos=0;let r=it.next();
  while(!r.done&&pos<S.dec.length)r=r.value.k==='ev'?it.next():it.next(S.dec[pos++]);if(S.dec.length)G.fx=[];take(r);if(S.ph==='over')rev=true;run()}
 let rung='';
-function run(){clearTimeout(timer);selC=null;draw();if(S.ph==='play'&&req&&req.k==='card'&&req.p===ME&&rung!==S.seed+':'+S.round+':'+G.turn){rung=S.seed+':'+S.round+':'+G.turn;snd('turn')}const q=G.fx;G.fx=[];G.fx1=q.some(e=>e.t==='use'||e.t==='steal');q.forEach((e,i)=>setTimeout(playFx,q[0].t==='hit'&&i?620*i:240*i,e));if(!req)return;
- if(req.k==='ev')timer=setTimeout(()=>{take(it.next());run()},G.played&&G.played[0]!==ME?(G.fx1?1900:1500):1100);
+function run(){clearTimeout(timer);selC=null;const tk=S.seed+':'+S.round+':'+(G&&G.turn),fresh=S.ph==='play'&&req&&req.k==='card'&&req.p===ME&&rung!==tk;newI=fresh?G.hand[ME].length-1:-1;draw();newI=-1;if(fresh){rung=tk;snd('turn')}if(req&&req.start)orderFx();const q=G.fx;G.fx=[];G.fx1=q.some(e=>e.t==='use'||e.t==='steal');q.forEach((e,i)=>setTimeout(playFx,q[0].t==='hit'&&i?620*i:240*i,e));if(!req)return;
+ if(req.k==='ev')timer=setTimeout(()=>{take(it.next());run()},req.start?2600:G.played&&G.played[0]!==ME?(G.fx1?1900:1500):1100);
  else if(pos<S.dec.length)timer=setTimeout(()=>{const d=S.dec[pos];if(!(d>=0&&d<req.opts.length))return setCs('データが食い違いました。2人ともページを読み込み直してください。');pos++;take(it.next(d));run()},500);
- else if(!S.net&&req.p===1)timer=setTimeout(()=>answer(decide(G,req,lv?2.5:.05)),900)}
-function answer(i){S.dec.push(i);pos++;save();sync();take(it.next(i));run()}
-const mine=()=>S.ph==='play'&&req&&req.k!=='ev'&&req.p===ME&&pos===S.dec.length;
+ else if(!S.net&&req.p===1)timer=setTimeout(()=>answer(TU?tutCpu():decide(G,req,lv?2.5:.05)),900)}
+function answer(i){if(TU&&req.p===ME){TU.k++;TU.pg=0;TU.show=true}S.dec.push(i);pos++;save();sync();take(it.next(i));run()}
+const mine=()=>S.ph==='play'&&req&&req.k!=='ev'&&req.p===ME&&pos===S.dec.length&&!(TU&&TU.show);
 
 // ---- 画面 ----
-function cards(el,p){const me=p===ME,set=S.ph==='set'||S.ph==='wait',fr=me&&S.ph==='set'?from:null,over=S.ph==='over',a=set?(me?S.a[ME]||draft:Array(7).fill(0)):G.a[p];
- el.innerHTML=a.map((n,i)=>{const op=!set&&G.o[p][i],show=me||op||over&&rev,oi=mine()&&req.k==='char'?req.opts.findIndex(o=>o[0]===p&&o[1]===i):-1,can=set?me&&S.ph==='set':oi>=0,hl=!set&&G.hl.some(x=>x[0]===p&&x[1]===i),h=show?6+(n-1)*8:24,d=set?0:G.d[p][i],t=!set&&G.tmp&&G.tmp.s===p?G.tmp.n[i]:0;
-  return `<div class="slot" style="--h:${h}px">${fr===i?'<i class="mark" aria-hidden="true"></i>':''}<button data-i="${set?i:oi}" ${can?'':'disabled'} class="c ${show?'':'back'} ${can?'can':''} ${hl?'hl':''} ${can&&!set||fr!==null&&fr!==i?'tgt':''} ${fr===i?'sel':''} ${op?'open':''} ${show&&n===7?'wolf':''}" aria-label="${me?'':'ABCDEFG'[i]+' '}${show?n+' '+NAME[n]+' '+EFF[n]:'伏せカード'} ダメージ${d}">${show?`<span class="num">${n}</span>${svg(ART[n])}`:BACK}</button>${(d||t)&&!op?`<span class="dmg ${t?'tmp':''}">${d+t}</span>`:''}</div>`}).join('');}
-const kc=(c,x)=>`<button class="k ${x.sel?'sel':''}" data-i="${x.i}" ${x.can?'':'disabled'}>${hsvg(c)}<b>${CARDS[c][0]}</b>${CARDS[c][1]}${x.kn?`<small>${FOE}が確認済み</small>`:''}</button>`;
-function draw(){const F=1-ME;cards($('oc'),F);$('ol').hidden=S.ph!=='play'&&S.ph!=='over';cards($('mc'),ME);
- $('score').textContent=`あなた ${S.w[ME]} − ${S.w[F]} ${FOE}`;$('lv').hidden=S.net;$('net').hidden=!S.net;$('join').hidden=S.net||S.ph!=='set';$('quit').hidden=!S.net;$('quit').textContent='部屋を出る';document.body.classList.toggle('prep',S.ph==='set'||S.ph==='wait');
- let m='',act='',hand='';$('turn').hidden=S.ph!=='play';$('hit0').textContent=$('pile').textContent=$('log').innerHTML='';
+function cards(el,p){const me=p===ME,set=S.ph==='set'||S.ph==='wait',over=S.ph==='over',a=set?(me?S.a[ME]||draft:Array(7).fill(0)):G.a[p];
+ el.innerHTML=a.map((n,i)=>{const op=!set&&G.o[p][i],show=me||op||over&&rev,oi=mine()&&req.k==='char'?req.opts.findIndex(o=>o[0]===p&&o[1]===i):-1,can=set?me&&canDrag():oi>=0&&tutOk('t',me?-1:i),hl=!set&&G.hl.some(x=>x[0]===p&&x[1]===i),h=show?6+(n-1)*8:24,d=set?0:G.d[p][i],t=!set&&G.tmp&&G.tmp.s===p?G.tmp.n[i]:0;
+  return `<div class="slot" style="--h:${h}px"><button data-i="${set?i:oi}" ${can?'':'disabled'} class="c ${show?'':'back'} ${can?'can':''} ${hl?'hl':''} ${can&&!set?'tgt':''} ${op?'open':''} ${show&&n===7?'wolf':''}" aria-label="${me?'':'ABCDEFG'[i]+' '}${show?n+' '+NAME[n]+' '+EFF[n]:'伏せカード'} ダメージ${d}">${show?`<span class="num">${n}</span>${svg(ART[n])}`:BACK}</button>${(d||t)&&!op?`<span class="dmg ${t?'tmp':''}">${d+t}</span>`:''}</div>`}).join('');if(me)berg(a)}
+// 自分の並びに合わせて、カードの後ろに氷山を描く
+function berg(a){const X=i=>50+i*100,Y=n=>166-(6+(n-1)*8+86)-13,w=a.indexOf(7),pt=a.map((n,i)=>`${X(i)+(i<w?-34:i>w?34:0)} ${Y(n)}`),top=`M-34 176L${pt.join('L')}L734 176Z`;$('berg').innerHTML=`<path fill="#cfeaf7" d="${top}"/><path fill="#9dcfe8" d="M${X(w)} ${Y(7)}L${pt.slice(w+1).concat('734 176').join('L')}L${X(w)-30} 176L${X(w)+22} 110Z"/>`}
+const kc=(c,x)=>`<button class="k ${x.nw?'new':''} ${x.sel?'sel':''}" data-i="${x.i}" ${x.can?'':'disabled'}>${hsvg(c)}<b>${CARDS[c][0]}</b>${CARDS[c][1]}${x.kn?`<small>${FOE}が確認済み</small>`:''}</button>`;
+function draw(){const F=1-ME;cards($('oc'),F);$('ol').hidden=S.ph!=='play'&&S.ph!=='over';if(!(dg&&dg.on))cards($('mc'),ME);
+ const pre=S.ph==='set'&&S.round>=0&&!TU;$('lv').hidden=S.net||!pre;$('ordw').hidden=!pre||ME!==0;$('ordg').hidden=!pre||ME===0;$('net').hidden=!S.net;$('quit').hidden=!S.net;document.body.classList.toggle('prep',S.ph==='set'||S.ph==='wait');
+ let m='',act='',hand='';$('turn').hidden=S.ph!=='play'||!G.turn;$('hit0').textContent=$('pile').textContent=$('log').innerHTML='';
  if(S.round<0)m='友達の部屋につないでいます…';
- else if(S.ph==='set'){m=from===null?'自分の山をつくろう。\n動かすカードを選んでください。':`「${draft[from]} ${NAME[draft[from]]}」の\n入れ替え先を選んでください。`;act=`<button class="go" id="start" ${good()?'':'disabled'}>この並びで始める</button>`}
- else if(S.ph==='wait')m='準備できました。\nあいてが山を並べ終わるのを待っています。';
+ else if(S.ph==='set'){m='自分の氷山をつくりましょう。\nカードは長押しやドラッグで動かせます。';act=`<button class="go" id="start" ${good()&&!(TU&&TU.n<2)?'':'disabled'}>この並びで始める</button>`}
+ else if(S.ph==='wait')m='準備できました。\nあいてが氷山を並べ終わるのを待っています。';
  else{$('hit0').textContent=`手札 ${G.hand[F].length}枚`;$('turn').textContent=(G.cur===ME?'あなた':FOE)+'の番';$('turn').className=G.cur===ME?'mine':'';
   const cnt={};G.dis.forEach(c=>cnt[c]=(cnt[c]||0)+1);$('pile').textContent=`山札 ${G.deck.length}枚　捨て札：${Object.keys(cnt).map(c=>CARDS[c][0]+(cnt[c]>1?'×'+cnt[c]:'')).join('、')||'なし'}`;
   $('log').innerHTML=G.log.map(t=>`<li>${t}</li>`).join('');
   const my=mine(),hk=my&&req.k==='card',last=G.log[0]||who(firstOf())+'が先攻です。';
-  if(S.ph==='over'){m=(G.win===ME?'あなたの勝ち！':'あなたの負け。')+'\n'+last;act='<button class="go" id="again">もう1回遊ぶ</button>'}
+  if(req&&req.start)m=who(firstOf())+'が先攻です。';
+  else if(S.ph==='over'){m=(G.win===ME?'あなたの勝ち！':'あなたの負け。')+'\n'+last;act=TU?'':'<button class="go" id="again">もう1回遊ぶ</button>'}
   else if(my)m=((req.card?`「${CARDS[req.card][0]}」`:G.turn===1?last:'')+'\n'+req.msg).trim();
+  else if(TU&&req.k!=='ev'&&req.p===ME)m=G.turn===1?last:'あなたの番';
   else m=G.played&&req.k==='ev'?(G.played[0]===ME?`あなた「${CARDS[G.played[1]][0]}」\n${last}`:`${FOE}の番`):(G.rec&&G.rec===G.used[F]?'':last+'\n')+`${FOE}が考えています…`;
-  if(my&&req.k==='steal')hand=req.opts.map(i=>kc(G.hand[F][i],{i,can:true,sel:selC===i})).join('');else hand=G.hand[ME].map((c,i)=>kc(c,{i,kn:G.kn[ME][i],can:hk,sel:hk&&selC===i})).join('');
+  if(my&&req.k==='steal')hand=req.opts.map(i=>kc(G.hand[F][i],{i,can:true,sel:selC===i})).join('');else hand=G.hand[ME].map((c,i)=>kc(c,{i,kn:G.kn[ME][i],nw:i===newI,can:hk&&tutOk('c',c),sel:hk&&selC===i})).join('');
   if(my&&req.k!=='char')act=`<button class="go" id="use" ${selC===null?'disabled':''}>このカードを使う</button>`}
- $('rnd').hidden=!(S.ph==='set'&&S.round>=0);
+ $('rnd').hidden=!(S.ph==='set'&&S.round>=0);$('rnd').disabled=!!TU&&TU.n<1;
  const kn=S.ph==='play'?G.hand[F].filter((_,i)=>G.kn[F][i]):[];$('fh').hidden=!kn.length;$('fh').innerHTML=`<b>確認した${FOE}の手札</b>`+kn.map(c=>`<div class="kr">${hsvg(c)}<span><b>${CARDS[c][0]}</b>${CARDS[c][1]}</span></div>`).join('')+(kn.length&&kn.length<G.hand[F].length?`<div>ほか${G.hand[F].length-kn.length}枚は未確認</div>`:'');
  $('bad').hidden=!(S.ph==='set'&&S.round>=0&&!good());
  const u=(S.ph==='play'||S.ph==='over')&&G.used[F];$('foe').hidden=!u;if(u){const x=u.xs&&u.xs[u.xs.length-1],c=x||u.c;$('foe').innerHTML=`<div class="k"><small>${FOE}が使ったカード</small>${x?`<div class="via">${hsvg(u.c)}<span><b>${CARDS[u.c][0]}</b>あなたの手札から使った<br>↓</span></div>`:''}${hsvg(c)}<b>${CARDS[c][0]}</b>${CARDS[c][1]}</div><ul>${u.t.map(t=>`<li>${t}</li>`).join('')||'<li>効果を処理しています…</li>'}</ul>`}
- $('msg').textContent=m;$('acts').innerHTML=act;$('hand').innerHTML=hand;drawTip()}
+ $('msg').textContent=m;$('acts').innerHTML=act;$('hand').innerHTML=hand;drawTip();drawCoach()}
 // 自分のキャラの効果表示：マウスは重ねたとき、タッチはタップしたとき
 let tipI=null;
 function drawTip(){const t=$('tip'),sl=$('mc').children[tipI];t.hidden=!sl;if(!sl)return;const n=(S.a[ME]||draft)[tipI];t.innerHTML=`<b>${n} ${NAME[n]}</b>${EFF[n]}`;
  const c=sl.querySelector('.c'),r=c.getBoundingClientRect(),w=document.documentElement.clientWidth,top=sl.getBoundingClientRect().bottom-(parseFloat(sl.style.getPropertyValue('--h'))+86);
  t.style.left=Math.max(8,Math.min(w-t.offsetWidth-8,r.left+r.width/2-t.offsetWidth/2))+scrollX+'px';t.style.top=(sl.getBoundingClientRect().bottom+2)+scrollY+'px'}
 const setTip=i=>{if(tipI!==i){tipI=i;drawTip()}},slotI=e=>{const x=e.target.closest('.slot');return x?[...$('mc').children].indexOf(x):null};
-$('mc').addEventListener('pointerover',e=>{if(e.pointerType==='mouse')setTip(slotI(e))});
+$('mc').addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&!(dg&&dg.on))setTip(slotI(e))});
 $('mc').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')setTip(null)});
 let touch=false;document.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse';if(touch&&!e.target.closest('#mc'))setTip(null)});
 // タップで入れ替えや対象選択が決まるときは表示しない
-$('mc').addEventListener('click',e=>{if(!touch)return;const i=slotI(e),act=e.target.closest('.tgt');tipI=act||tipI===i?null:i;setTimeout(drawTip)},true);
+$('mc').addEventListener('click',e=>{if(Date.now()-dropped<350){e.stopPropagation();return}if(!touch)return;const i=slotI(e),act=e.target.closest('.tgt');tipI=act||tipI===i?null:i;setTimeout(drawTip)},true);
 addEventListener('resize',()=>drawTip());
 const tap=e=>{const b=e.target.closest('button');return b&&!b.disabled?+b.dataset.i:-1};
 $('oc').onclick=e=>{const i=tap(e);if(i>=0&&mine())answer(i)};
-$('mc').onclick=e=>{const i=tap(e);if(i<0)return;if(S.ph!=='set'){if(mine())answer(i);return}if(from===null)from=i;else{const a=[...draft];[a[from],a[i]]=[a[i],a[from]];draft=a;from=null}draw()};
+$('mc').onclick=e=>{const i=tap(e);if(i>=0&&S.ph!=='set'&&mine())answer(i)};
+// ---- 並び替え：持ち上げると、ほかのカードがよけて場所を空ける（マウスはドラッグ、タッチは長押し） ----
+const canDrag=()=>S.ph==='set'&&S.round>=0&&!(TU&&(TU.show||TU.n!==0));
+let dropped=0;
+function lift(){if(!dg)return;const k=[...$('mc').children];dg.on=true;dg.k=k;dg.w=k[1].getBoundingClientRect().left-k[0].getBoundingClientRect().left;setTip(null);k[dg.i].classList.add('lift');$('mc').classList.add('jig');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}snd('use')}
+function slide(){dg.k.forEach((el,j)=>{if(j===dg.i)return;const s=j>dg.i&&j<=dg.to?-1:j<dg.i&&j>=dg.to?1:0;el.style.transform=s?`translateX(${s*dg.w}px)`:''})}
+function moveTo(i,to){const a=[...draft];a.splice(to,0,a.splice(i,1)[0]);draft=a;if(TU&&TU.n===0&&good())setTimeout(()=>{if(TU&&TU.n===0){tutNext();draw()}},700);draw()}
+function endDrag(ok){if(!dg)return;clearTimeout(dg.t);const d=dg;if(!d.on){dg=null;return}if(d.end)return;d.end=true;dropped=Date.now();if(!ok){d.to=d.i;slide()}const el=d.k[d.i];el.classList.add('drop');el.style.transform=`translateX(${(d.to-d.i)*d.w}px)`;setTimeout(()=>{dg=null;$('mc').classList.remove('jig');if(S.ph==='set')moveTo(d.i,d.to);else draw()},180)}
+$('mc').addEventListener('pointerdown',e=>{const i=slotI(e);if(dg||e.button||i===null||i<0||!canDrag())return;dg={i,to:i,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=='mouse'};if(dg.touch)dg.t=setTimeout(lift,320)});
+addEventListener('pointermove',e=>{if(!dg||dg.end||e.pointerId!==dg.id)return;const dx=e.clientX-dg.x,dy=e.clientY-dg.y,far=Math.hypot(dx,dy);if(!dg.on){if(dg.touch){if(far>10){clearTimeout(dg.t);dg=null}return}if(far<5)return;lift()}
+ dg.k[dg.i].style.transform=`translate(${dx}px,${Math.max(-70,Math.min(70,dy))}px)`;const to=Math.max(0,Math.min(6,Math.round(dg.i+dx/dg.w)));if(to!==dg.to){dg.to=to;slide()}});
+addEventListener('pointerup',e=>{if(dg&&e.pointerId===dg.id)endDrag(true)});addEventListener('pointercancel',e=>{if(dg&&e.pointerId===dg.id)endDrag(false)});
+$('mc').addEventListener('touchmove',e=>{if(dg&&dg.on)e.preventDefault()},{passive:false});
+$('mc').addEventListener('contextmenu',e=>{if(S.ph==='set')e.preventDefault()});$('mc').addEventListener('dragstart',e=>e.preventDefault());
+// キーボードでは左右の矢印キーで動かす
+$('mc').addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,i=slotI(e);if(!d||!canDrag()||dg||i+d<0||i+d>6)return;e.preventDefault();moveTo(i,i+d);$('mc').children[i+d].querySelector('.c').focus()});
 $('hand').onclick=e=>{const i=tap(e);if(i>=0){selC=i;draw();$('hand').children[i].focus({preventScroll:true})}};
 $('acts').onclick=e=>{const id=e.target.id;if(id==='start')ready();if(id==='use'&&selC!==null)answer(selC);if(id==='again')nextRound()};
-$('rnd').onclick=()=>{draft=pick(WALL);from=null;draw()};
-$('quit').onclick=()=>{clearTimeout(timer);if($('quit').textContent!=='本当に出る？'){$('quit').textContent='本当に出る？';setTimeout(()=>{if(S.net)$('quit').textContent='部屋を出る'},3000);return}leave()};
+$('rnd').onclick=()=>{if(dg)return;draft=pick(WALL);if(TU&&TU.n===1)tutNext();draw()};
+// ---- ホームに戻る ----
+function askHome(){if(S.net||S.ph==='play'){$('lvt').textContent=S.net?'部屋を出て、ホームに戻りますか？':'対戦をやめて、ホームに戻りますか？';$('lvd').showModal()}else goHome()}
+$('tohome').onclick=$('quit').onclick=askHome;$('lvno').onclick=()=>$('lvd').close();$('lvyes').onclick=()=>{$('lvd').close();S.net?leave():goHome()};
+const drawOrd=()=>$('ordw').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===ordSel));
+$('ordw').onclick=e=>{const b=e.target.closest('button');if(b){ordSel=b.dataset.v;drawOrd()}};drawOrd();
 const drawLv=()=>$('lv').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===lv));
 $('lv').onclick=e=>{const b=e.target.closest('button');if(b){lv=+b.dataset.v;drawLv()}};drawLv();
 const EX=[[1,2,3,7,6,5,4],[1,3,5,7,6,4,2],[2,4,5,6,7,3,1],[7,6,5,4,3,2,1]],NG=[1,4,2,7,6,5,3];
@@ -295,22 +362,22 @@ $('exs').innerHTML=EX.map(exRow).join('');$('exn').innerHTML=exRow(NG);
 $('exb').onclick=()=>{setTip(null);$('exd').showModal()};$('exc').onclick=()=>$('exd').close();$('exd').onclick=e=>{if(e.target===$('exd'))$('exd').close()};
 
 // ---- 通信（PeerJS） ----
-const PREFIX='akazukin-jinro-v6-',OPT=window.PEER_OPTS;
+const PREFIX='hyozan-jinro-v7-',OPT=window.PEER_OPTS;
 let peer=null,conn=null,code='',beat=0,retry,gone=false,tok;
 const store=(s,k,v)=>{try{if(v===undefined)return JSON.parse(s().getItem(k));v===null?s().removeItem(k):s().setItem(k,JSON.stringify(v))}catch(e){return null}};
 const ses=()=>sessionStorage,loc=()=>localStorage;
 const setCs=t=>{$('cs').textContent=t};
 const link=()=>location.href.split('#')[0]+'#'+code;
-function save(){if(!S.net||S.round<0)return;const x={S,ME,code,tok,at:Date.now()};store(ses,'akz6',x);if(ME===0)store(loc,'akz6-host',x)}
-function sync(){if(S.net&&S.round>=0&&conn&&conn.open)conn.send({t:'state',s:{round:S.round,seed:S.seed,first:S.first,a:S.a,dec:S.dec,w:S.w,sc:S.sc}})}
+function save(){if(!S.net||S.round<0)return;const x={S,ME,code,tok,at:Date.now()};store(ses,'hyz7',x);if(ME===0)store(loc,'hyz7-host',x)}
+function sync(){if(S.net&&S.round>=0&&conn&&conn.open)conn.send({t:'state',s:{round:S.round,seed:S.seed,ord:S.ord,a:S.a,dec:S.dec,w:S.w,sc:S.sc}})}
 const okA=a=>a===null||Array.isArray(a)&&ALL.some(x=>x.join()===a.join());
-const okS=s=>s&&[s.round,s.seed,s.first,s.sc].every(Number.isInteger)&&Array.isArray(s.a)&&s.a.length===2&&s.a.every(okA)&&Array.isArray(s.dec)&&s.dec.length<5000&&s.dec.every(Number.isInteger)&&Array.isArray(s.w)&&s.w.length===2&&s.w.every(Number.isInteger);
-function adopt(s){Object.assign(S,{round:s.round,seed:s.seed,first:s.first,a:s.a,dec:s.dec,w:s.w,sc:s.sc,next:null});save();if(both())start();else{S.ph=S.a[ME]?'wait':'set';draw()}}
+const okS=s=>s&&[s.round,s.seed,s.sc].every(Number.isInteger)&&[null,0,1].includes(s.ord)&&Array.isArray(s.a)&&s.a.length===2&&s.a.every(okA)&&Array.isArray(s.dec)&&s.dec.length<5000&&s.dec.every(Number.isInteger)&&Array.isArray(s.w)&&s.w.length===2&&s.w.every(Number.isInteger);
+function adopt(s){Object.assign(S,{round:s.round,seed:s.seed,ord:s.ord,a:s.a,dec:s.dec,w:s.w,sc:s.sc,next:null});save();if(both())start();else{S.ph=S.a[ME]?'wait':'set';draw()}}
 function recv(s){if(!okS(s))return;const F=1-ME;
  if(S.round<0)return adopt(s);
  if(s.round>S.round){if(S.ph==='over'||S.ph==='play'&&s.round===S.round+1&&pos<S.dec.length){S.next=s;setCs('あいては次の対戦の準備をしています。');}else adopt(s);return}
  if(s.round<S.round)return;
- if(!S.a[F]&&s.a[F]){S.a[F]=s.a[F];save();if(S.a[ME])start()}
+ if(!S.a[F]&&s.a[F]){S.a[F]=s.a[F];if(ME)S.ord=s.ord;save();if(both())start()}
  if(s.dec.length>S.dec.length){S.dec=s.dec;save();if(S.ph==='play'&&req&&req.k!=='ev')run()}}
 function wire(c){c.on('data',m=>{if(!m||typeof m!=='object')return;
   if(m.t==='hello'&&ME===0){if(conn&&conn!==c&&conn.open&&m.tok!==S.gt){c.send({t:'full'});setTimeout(()=>c.close(),500);return}
@@ -323,9 +390,10 @@ function wire(c){c.on('data',m=>{if(!m||typeof m!=='object')return;
 function lost(){const c=conn;conn=null;if(c)try{c.close()}catch(e){}if(!S.net||gone)return;setCs(ME?'接続が切れました。つなぎ直しています…':'あいてとの接続が切れました。戻ってくると続きから再開します。');if(ME)again()}
 function again(){clearTimeout(retry);retry=setTimeout(()=>{if(S.net&&ME===1&&!gone&&!(conn&&conn.open))dial()},3000)}
 function stop(){clearTimeout(retry);const c=conn,p=peer;conn=peer=null;try{c&&c.close();p&&p.destroy()}catch(e){}}
-const lib=()=>{if(typeof Peer!=='undefined')return true;setCs('');$('msg').textContent='通信の準備に失敗しました。\nネット接続を確認して、ページを読み込み直してください。';return false};
+const t0='通信の準備に失敗しました。\nネット接続を確認して、ページを読み込み直してください。';
+const lib=()=>{if(typeof Peer!=='undefined')return true;setCs('');$('onmsg').textContent=t0;$('msg').textContent=t0;return false};
 const mk=id=>id?new Peer(id,OPT):new Peer(OPT);
-function online(me){ME=me;FOE='あいて';gone=false;clearTimeout(timer);history.replaceState(null,'','#'+code);$('code').textContent=code}
+function online(me){TU=null;showHome(false);ME=me;FOE='あいて';gone=false;clearTimeout(timer);history.replaceState(null,'','#'+code);$('code').textContent=code}
 function openRoom(fall){stop();const p=peer=mk(PREFIX+code);setCs('部屋を準備しています…');
  p.on('open',()=>{if(!conn)setCs('友達が入るのを待っています。')});p.on('connection',wire);
  p.on('disconnected',()=>{if(p===peer&&!p.destroyed)setTimeout(()=>{if(p===peer&&!p.destroyed&&p.disconnected)p.reconnect()},2000)});
@@ -333,14 +401,14 @@ function openRoom(fall){stop();const p=peer=mk(PREFIX+code);setCs('部屋を準�
 function dial(){const old=peer;peer=null;try{old&&old.destroy()}catch(e){}const p=peer=mk();
  p.on('open',()=>{const c=conn=p.connect(PREFIX+code,{reliable:true});beat=Date.now();wire(c);c.on('open',()=>c.send({t:'hello',tok}))});
  p.on('error',e=>{if(p!==peer)return;setCs(e.type==='peer-unavailable'?'部屋が見つかりません。コードと、友達が部屋を開いているかを確認してください。':'通信エラーが起きました。つなぎ直しています…');conn=null;again()})}
-function host(){if(!lib())return;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';code=Array.from({length:6},()=>A[Math.random()*A.length|0]).join('');online(0);S=base(true,rnd(),+(Math.random()<.5));save();openRoom();draw()}
-function join(c){if(!lib())return;code=c;tok=Math.random().toString(36).slice(2);online(1);S=base(true,0,0);S.round=-1;S.ph='wait';setCs('接続しています…');draw();dial()}
+function host(){if(!lib())return;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';code=Array.from({length:6},()=>A[Math.random()*A.length|0]).join('');online(0);S=base(true,rnd());save();openRoom();draw()}
+function join(c){if(!lib())return;code=c;tok=Math.random().toString(36).slice(2);online(1);S=base(true,0);S.round=-1;S.ph='wait';setCs('接続しています…');draw();dial()}
 function resume(x,fall){if(!lib())return;code=x.code;tok=x.tok;online(x.ME);S=x.S;if(S.a[ME])draft=[...S.a[ME]];if(both())start();else{S.ph=S.a[ME]?'wait':'set';draw()}if(ME)dial();else openRoom(fall)}
-function leave(){stop();store(ses,'akz6',null);if(ME===0)store(loc,'akz6-host',null);history.replaceState(null,'',location.pathname+location.search);newCpu()}
+function leave(){stop();store(ses,'hyz7',null);if(ME===0)store(loc,'hyz7-host',null);history.replaceState(null,'',location.pathname+location.search);goHome()}
 setInterval(()=>{if(!S.net||!conn)return;if(conn.open)conn.send({t:'ping'});if(Date.now()-beat>16000)lost()},4000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!S.net)return;if(peer&&!peer.destroyed&&peer.disconnected)peer.reconnect();if(ME===1&&!(conn&&conn.open))again()});
 $('host').onclick=host;
-$('enter').onclick=()=>{const c=$('cin').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))join(c);else $('msg').textContent='6文字の部屋コードを入れてください。'};
+$('enter').onclick=()=>{const c=$('cin').value.trim().toUpperCase();if(/^[A-Z0-9]{6}$/.test(c))join(c);else $('onmsg').textContent='6文字の部屋コードを入れてください。'};
 $('cin').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('enter').click()};
 $('copy').onclick=async()=>{let t='コピーしました';try{await navigator.clipboard.writeText(link())}catch(e){t='コードを友達に伝えてください'}$('copy').textContent=t;setTimeout(()=>$('copy').textContent='招待リンクをコピー',2000)};
 // ---- 効果音（音声ファイルを使わず、その場で合成する） ----
@@ -434,12 +502,13 @@ function hitFx({by,src,list,up,pair}){const isUp=(s,i)=>up.some(u=>u[0]===s&&u[1
 let lastFlame=[0,0];const flameAt=s=>lastFlame[1];
 function openFx({s,i,src}){lastFlame=[s,i];if(src==='sacr'){const[x,y]=cen(s,i);cover(s,i,520);[-24,0,24].forEach((d,k)=>put(FLAME,x+d,y+14,64,[{transform:'translateY(30px) scale(.2)'},{transform:'translateY(-6px) scale(1.150)',offset:.35},{transform:'translateY(-14px) scale(1)',offset:.7},{transform:'translateY(-40px) scale(.4)',opacity:0}],800,{delay:k*70}));snd('fire');wait(()=>flipFx(s,i),500)}else flipFx(s,i)}
 function winFx({s,i}){const won=s!==ME,b=$('fx'),W=innerWidth,H=innerHeight,cx=W/2+scrollX,cy=H/2+scrollY;
- const d=document.createElement('div');d.className='fxd '+(won?'won':'');d.innerHTML=(won?'':`<svg class="claw" viewBox="0 0 300 300">${[0,1,2].map(k=>`<path style="animation-delay:${.15+k*.09}s" d="M${70+k*62} 20Q${100+k*62} 150 ${40+k*62} 285Q${78+k*62} 160 ${70+k*62} 20Z" fill="#e0313f" stroke="#fff" stroke-width="4"/>`).join('')}</svg>`)+`<div class="wolf">${svg(ART[7])}</div><b class="num">${won?'人狼を見つけた！':'見つかった！'}</b>`;b.append(d);
+ const d=document.createElement('div');d.className='fxd '+(won?'won':'');d.innerHTML=(won?'':`<svg class="claw" viewBox="0 0 300 300">${[0,1,2].map(k=>`<path style="animation-delay:${.15+k*.09}s" d="M${70+k*62} 20Q${100+k*62} 150 ${40+k*62} 285Q${78+k*62} 160 ${70+k*62} 20Z" fill="#e0313f" stroke="#fff" stroke-width="4"/>`).join('')}</svg>`)+`<div class="wolf">${svg(ART[7])}</div><b class="num">${won?'人狼を倒した！':'人狼が倒された…'}</b>`;b.append(d);
  snd(won?'win':'lose');quake(9);if(won)for(let k=0;k<26;k++)wait(()=>put(TWK(['#ffcf4a','#ff7a94','#fff8f3','#9fe3f0'][k%4]),scrollX+Math.random()*W,scrollY+20,26,[{transform:'translateY(-40px)'},{transform:`translateY(${H*.8}px) rotate(400deg)`,opacity:0}],1300),k*45);
  wait(()=>d.remove(),2300)}
 // 使ったカードを、名前と効果つきで大きく見せる。相手のカードは長めに出す
 function announce(p,c,label,a,spin){const m=mid($('mid')),y=Math.max(scrollY+120,Math.min(m[1],scrollY+innerHeight-130)),dx=a[0]-m[0],dy=a[1]-y;
  put(`<div class="ann ${p===ME?'':'foe'}"><small>${label}</small>${svg(HART[c])}<b>${CARDS[c][0]}</b><span>${CARDS[c][1]}</span></div>`,m[0],y,250,[{transform:`translate(${dx}px,${dy}px) scale(.2) rotate(${spin?-300:-12}deg)`},{transform:'scale(1.080) rotate(2deg)',offset:.2},{transform:'none',offset:.28},{transform:'none',offset:.86},{transform:'scale(.8)',opacity:0}],p===ME?1050:1750,{cls:'fxc'})}
+function orderFx(){const f=firstOf()===ME,d=document.createElement('div');d.className='fxd ordp';d.innerHTML=`<small>あなたは</small><b class="num">${f?'先攻':'後攻'}</b><p>${f?'山札から1枚引いて、始めます。':FOE+'の番から始まります。'}</p>`;$('fx').append(d);setTimeout(()=>d.remove(),2500);snd('see')}
 const EV={
  use({p,c}){const a=org(p);snd('use');announce(p,c,p===ME?'あなたが使った':FOE+'が使った',a)},
  hit:hitFx,open:openFx,win:e=>wait(()=>winFx(e),500),
@@ -448,7 +517,70 @@ const EV={
  steal({p,c}){snd('steal');announce(p,c,p===ME?`${FOE}の手札から使った`:'あなたの手札から使った',org(1-p),true)},
  see({s}){const i=G.a[s].indexOf(2),[x,y]=cen(s,i);snd('see');put('<svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="36" fill="#9fe3f0" stroke="#34183a" stroke-width="4"/><circle cx="37" cy="33" r="9" fill="#fff"/><path d="M26 86Q50 72 74 86L70 95H30Z" fill="#6a4bb0" stroke="#34183a" stroke-width="4"/></svg>',x,y-20,110,[{transform:'scale(.2)'},{transform:'scale(1.100)',offset:.3},{transform:'scale(1)',offset:.75},{transform:'scale(1.200)',opacity:0}],1000);bits(x,y-24,TWK('#fff1c9'),7,80)}};
 function playFx(e){if(S.ph!=='play'&&S.ph!=='over')return;if(calm.matches){const n={hit:e.src==='gren'?'boom':'pow',win:e.s!==ME?'win':'lose',open:'flip'}[e.t]||e.t;snd(n);return}try{EV[e.t](e)}catch(x){console.error(x)}}
-function boot(){newCpu();const c=location.hash.slice(1).toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const s=store(ses,'akz6'),h=store(loc,'akz6-host');
+// ---- ホーム画面 ----
+function showHome(on){document.body.classList.toggle('home',on);document.body.classList.toggle('tut',!!TU);$('homemenu').hidden=false;$('online').hidden=true;$('onmsg').textContent='';scrollTo(0,0)}
+function goHome(){clearTimeout(timer);TU=null;$('fx').innerHTML='';$('coach').hidden=true;newCpu();draft=pick(WALL);showHome(true)}
+function playCpu(){TU=null;clearTimeout(timer);$('fx').innerHTML='';draft=pick(WALL);newCpu();showHome(false)}
+$('cast').innerHTML=[1,2,3,4,5,6].map(n=>svg(ART[n])).join('');$('art').innerHTML='<svg viewBox="0 0 400 270"><g transform="translate(140 -4) scale(2)">'+BACK.replace(/<\/?svg[^>]*>/g,'')+'</g><path fill="#cfeaf7" d="M200 92L232 128L262 136L306 196L340 206L384 270H16L58 204L96 194L132 138L166 128Z"/><path fill="#f3fbff" d="M200 92L166 128L132 138L96 194L58 204L16 270H150L176 196L190 150Z"/><path fill="#8fc4e0" d="M200 92L232 128L262 136L306 196L340 206L384 270H270L248 204L222 160Z"/><path fill="#b9def0" d="M200 92L222 160L248 204L270 270H222L214 180Z"/><path fill="#2f7db5" d="M-3000 262H-20Q15 252 50 262T120 262T190 262T260 262T330 262T420 262H3400V3000H-3000Z"/><path fill="#26699f" d="M-3000 330Q-1400 300 200 330T3400 330V3000H-3000Z"/><path fill="#1c5488" d="M-3000 410Q-1400 440 200 410T3400 410V3000H-3000Z"/><path fill="none" stroke="#e3f5fc" stroke-width="3" stroke-linecap="round" d="M10 259Q30 252 50 260M110 260Q130 253 155 260M240 260Q262 253 285 260M350 260Q370 253 392 260"/></svg>';
+$('gocpu').onclick=()=>{snd('use');playCpu()};
+$('goon').onclick=()=>{snd('use');$('homemenu').hidden=true;$('online').hidden=false;$('onback').focus()};
+$('onback').onclick=()=>{$('homemenu').hidden=false;$('online').hidden=true;$('onmsg').textContent='';$('goon').focus()};
+$('gotut').onclick=()=>{snd('use');startTut()};
+
+// ---- チュートリアル ----
+// n=段階（0:並び替え 1:おまかせ 2:決定 3:バトル） k=バトルで自分が選んだ回数 pg=説明のページ show=説明を表示中 c=CPUの手番 fin=決着の演出が終わった
+const TA=[1,2,5,7,6,4,3]; // CPUの並び。Bは2、Dは人狼
+const PREP=[{at:'#mc .slot:nth-child(2) .c,#bad',p:[
+  ['ようこそ！','氷山の頂上にいる、相手の人狼を倒すゲームです。','まずは自分の氷山をつくります。'],
+  ['1〜7のカードを1枚ずつ、伏せて並べます。','7を頂上にします。','左右の端へ向かって、数字が小さくなるように並べます。'],
+  ['今は「4」と「3」の順番が逆です。','そのため、カードの下に警告マークが出ています。','「4」を「3」の右へドラッグしてください。','スマホでは、長押ししてから動かします。']]},
+ {at:'#rnd',p:[
+  ['氷山の形になりました！','正しく並んだので、警告マークが消えました。'],
+  ['並べ方に困ったら「おまかせ」で大丈夫です。','正しい並びを自動でつくります。','「おまかせ」を押してください。']]},
+ {at:'#start',p:[
+  ['「おまかせ」は何度でも押せます。','並びが決まったら「この並びで始める」を押してください。']]}];
+const HC='#hand .k:not(:disabled),#use:not(:disabled)',OT='#oc .tgt';
+const BATTLE=[
+ {c:'punch',at:HC,p:[
+  ['ここからバトルです。','相手の氷山の頂上に、人狼（7）がいます。','人狼を先に表にして倒したほうが勝ちです。'],
+  ['自分の番では、山札から1枚引きます。引くのは自動です。','次に、手札を1枚選んで使います。'],
+  ['まずは「パンチ」を使います。','「パンチ」を押してから「このカードを使う」を押してください。']]},
+ {t:1,at:OT,p:[['攻撃する相手を選びます。','相手のカードは、左からA〜Gと呼びます。','「B」を押してください。']]},
+ {c:'power',at:HC,p:[
+  ['Bが表になりました！ 数字は2でした。','カードは、数字と同じだけダメージを受けると表になります。'],
+  ['次はCPUの番でした。','あなたの「3」が2ダメージを受けました。','表にならないので、CPUには「3以上」だと知られました。'],
+  ['次は「全力パンチ」を使います。','自分の手札を見せるかわりに、3ダメージを与えます。','「全力パンチ」を選んで使ってください。']]},
+ {t:3,at:OT,p:[['人狼は氷山の頂上にいます。','そのため、真ん中あたりが怪しいです。','「D」を押してください。']]},
+ {c:'push',at:HC,p:[
+  ['Dは3ダメージでも表になりません。','つまり、数字は4以上です。','こうして相手の数字をしぼっていきます。'],
+  ['次は「ダメ押し」を使います。','傷ついた相手には、3ダメージになります。','「ダメ押し」を選んで使ってください。']]},
+ {t:3,at:OT,p:[['もう一度「D」を押してください。']]},
+ {c:'abura',at:HC,p:[
+  ['Dは合計6ダメージでも表になりません。','残る候補は、人狼（7）かキツネ（4）だけです。'],
+  ['キツネは、どれだけダメージを受けても表になりません。','ただし「油揚げパンチ」なら、キツネも表にできます。'],
+  ['油揚げパンチは1ダメージも与えます。','人狼なら合計7ダメージになり、表になります。','「油揚げパンチ」を選んで使ってください。']]},
+ {t:3,at:OT,p:[['これで決着です。','「D」を押してください。']]}];
+const LAST={at:'',p:[['人狼を倒したので、あなたの勝ちです！','チュートリアルはこれで終わりです。','カードやキャラの効果は、対戦画面の下の「遊び方」でいつでも見られます。']]};
+const tutStep=()=>S.ph==='over'?LAST:TU.n<3?PREP[TU.n]:BATTLE[TU.k]||LAST;
+const tutOk=(kind,v)=>!TU||!TU.show&&BATTLE[TU.k]?.[kind]===v;
+function tutNext(){TU.n++;TU.pg=0;TU.show=true}
+function startTut(){clearTimeout(timer);TU={n:0,k:0,pg:0,c:0,show:true,fin:false};ME=0;FOE='CPU';S=base(false,1);draft=[1,4,3,7,6,5,2];showHome(false);draw()}
+// 手札とCPUの動きを決めておく。キャラの効果はここでは発動させない
+function rig(G){G.mute=true;G.hand=[['punch','power'],['punch','power']];G.deck=['cliff','reck','pinch','curse','sacr','thief','proof','goat','drain','gren','abura','abura','push']}
+const TC=[['punch',3],['power',6],['abura',5]]; // CPUの手：使うカードと、狙うあなたの数字
+function tutCpu(){const[c,v]=TC[TU.c];if(req.k==='card')return G.hand[1].indexOf(c);TU.c++;return req.opts.findIndex(([s,i])=>s===0&&G.a[0][i]===v)}
+let ckey='';
+function drawCoach(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));const c=$('coach');$('tutbar').hidden=!TU;if(!TU){c.hidden=true;return}
+ if(S.ph==='over'&&rev&&!TU.fin){const u=TU;setTimeout(()=>{if(TU===u){u.fin=true;draw()}},1500)}
+ const my=S.ph==='play'?req&&req.k!=='ev'&&req.p===ME:S.ph!=='over'||TU.fin,st=tutStep(),end=S.ph==='over',on=!!(TU.show&&my);
+ c.hidden=!on;$('coshow').hidden=on||!my||end;$('costop').hidden=end&&TU.fin;const k=[S.ph,TU.n,TU.k,TU.pg,on,selC].join();
+ if(on){const h=st.p[TU.pg].map(t=>`<li>${t}</li>`).join('');if($('cotext').innerHTML!==h)$('cotext').innerHTML=h;const last=TU.pg===st.p.length-1;$('conext').textContent=last?'やってみる':'次へ';$('conext').hidden=end;$('coback').hidden=!TU.pg||end;$('cocpu').hidden=$('cohome').hidden=!end;if(k!==ckey){ckey=k;(end?$('cocpu'):$('conext')).focus({preventScroll:true})}return}
+ if(!my||!st.at)return;const E=[...document.querySelectorAll(st.at)];E.forEach(e=>e.classList.add('glow'));
+ if(k!==ckey){ckey=k;const T=selC!==null&&$('use')?[$('use')]:E;setTimeout(()=>{const q=T.filter(e=>e.isConnected).map(e=>e.getBoundingClientRect()).filter(r=>r.height);if(!q.length)return;const top=Math.min(...q.map(r=>r.top)),bot=Math.max(...q.map(r=>r.bottom));if(top<70||bot>innerHeight-10)scrollBy({top:top-Math.max(74,(innerHeight-(bot-top))/2),behavior:calm.matches?'auto':'smooth'})},60)}}
+$('conext').onclick=()=>{if(TU.pg<tutStep().p.length-1)TU.pg++;else TU.show=false;draw()};$('coback').onclick=()=>{TU.pg--;draw()};
+$('coshow').onclick=()=>{selC=null;TU.show=true;TU.pg=tutStep().p.length-1;draw()};
+$('costop').onclick=$('cohome').onclick=goHome;$('cocpu').onclick=playCpu;$('coface').innerHTML=svg(ART[1]);
+function boot(){goHome();const c=location.hash.slice(1).toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const s=store(ses,'hyz7'),h=store(loc,'hyz7-host');
  if(s&&s.code===c)resume(s);else if(h&&h.code===c)resume(h,true);else join(c)}
 window.addEventListener('hashchange',()=>{const c=location.hash.slice(1).toUpperCase();if(/^[A-Z0-9]{6}$/.test(c)&&c!==code){stop();boot()}});
 boot();
