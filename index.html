@@ -83,8 +83,9 @@ body .c.back{background:#0d1528;box-shadow:inset 0 0 0 2px #0d1528,inset 0 0 0 4
 .top{display:flex;flex-wrap:nowrap;justify-content:space-between}.top h1{flex:none}#tohome{font:inherit;color:inherit;background:none;padding:0;border-radius:8px;min-height:46px}#tohome:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 #volw{position:static;margin-left:auto}
 .seg{display:flex;align-items:center;gap:2px;background:var(--card);color:var(--dark);border-radius:12px;padding:3px 3px 3px 12px;font-weight:700;width:max-content}.seg span{margin-right:6px}.seg button{background:none;color:var(--dark);padding:6px 13px;border-radius:9px;min-height:40px}.seg button:hover{background:#dcecf6}.seg button[aria-pressed=true]{background:var(--red);color:#fff}
-#startrow{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:8px}#startrow .acts{margin:0}#ordw{margin:10px auto 0}#ordg{text-align:center;margin:10px 0 0;font-weight:700}
-@media(max-width:430px){#startrow{gap:6px}#start{padding:8px 10px;font-size:15px}#lv{padding-left:8px}#lv span{margin-right:2px;font-size:14px}#lv button{padding:6px 8px;font-size:15px}}
+#startrow{display:flex;gap:10px;justify-content:center;align-items:stretch;margin:16px auto 0;max-width:560px}#start{flex:1 1 0;min-height:62px;padding:8px 6px;font-size:clamp(17px,4.6vw,22px);background:#ffcf4a;color:var(--dark);box-shadow:0 5px 0 #0b1f3f;white-space:nowrap}#start:not(:disabled):hover{background:#ffdc7a}#start:not(:disabled):active{transform:translateY(3px);box-shadow:0 2px 0 #0b1f3f}#start:disabled{opacity:1;background:#5d7690;color:#d3dfea;box-shadow:none}#set .acts{margin:0}
+#ordw{margin:10px auto 0}#ordg{text-align:center;margin:10px 0 0;font-weight:700}
+@media(max-width:430px){#startrow{gap:8px}#lv{padding-left:8px}#lv span{margin-right:2px;font-size:14px}#lv button{padding:6px 8px;font-size:15px}}
 #bergw{position:relative;max-width:600px;margin:0 auto 26px}#berg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#bergw .row{position:relative}
 #mc{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.prep #mc .can{cursor:grab}.prep #mc .slot{touch-action:pan-y;transition:transform .22s cubic-bezier(.3,1.2,.5,1)}
 #mc .slot.lift{z-index:6;transition:none}#mc .slot.lift .c{cursor:grabbing;transform:scale(1.13);box-shadow:0 14px 22px #06152c99;opacity:.96}#mc .slot.drop{transition:transform .18s ease-out}
@@ -92,26 +93,30 @@ body .c.back{background:#0d1528;box-shadow:inset 0 0 0 2px #0d1528,inset 0 0 0 4
 .k.new{animation:drawn .55s cubic-bezier(.3,1.4,.5,1)}@keyframes drawn{from{transform:translateY(-90px) rotate(-8deg) scale(.7);opacity:0}}
 .ann{background:#dcf0ff;border-color:#1f6fb2}.ann small{background:#1f6fb2}.ann.foe{background:#ffe3e0;border-color:#b3202c}.ann.foe small{background:#c42936}#foe .k{background:#ffe3e0}
 .fxd.ordp{animation-duration:2.5s;background:#14284ae0;gap:6px}.ordp small{font-size:18px;font-weight:700;text-align:center}.ordp .num{font-size:clamp(40px,12vw,78px)}.ordp p{margin:0;font-weight:700;font-size:17px;text-align:center}
-#coach{position:fixed;inset:0;z-index:40;background:#071329;display:grid;place-items:center;padding:76px 16px 24px;overflow:auto}#coach[hidden]{display:none}
-#cobox{width:min(600px,100%);background:var(--card);color:var(--dark);border-radius:22px;padding:22px clamp(16px,4vw,28px)}#coface{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;background:#ffcf4a;overflow:hidden}
-#cotext{margin:0 0 18px;padding-left:1.2em;font-weight:700;font-size:clamp(17px,4.6vw,20px);line-height:1.6}#cotext li+li{margin-top:8px}#cotext li::marker{color:var(--red)}
+#shadow{position:fixed;inset:0;z-index:40;background:#000000b3;animation:shin .25s}@keyframes shin{from{opacity:0}}
+#coach{position:fixed;z-index:42;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(680px,calc(100vw - 20px));display:grid;grid-template-columns:clamp(54px,14vw,84px) 1fr;gap:18px;align-items:center}
+#coface{aspect-ratio:1;border-radius:50%;background:#ffcf4a;border:4px solid #fff;overflow:hidden}
+#cobox{position:relative;background:#fff;color:var(--dark);border-radius:20px;padding:16px clamp(14px,3vw,22px);box-shadow:0 0 0 4px #ffcf4a,0 10px 30px #000a}#cobox::before{content:"";position:absolute;left:-19px;top:50%;margin-top:-13px;border:13px solid transparent;border-right:18px solid #ffcf4a;border-left:0}
+#cotext{margin:0;padding-left:1.2em;font-weight:700;font-size:clamp(16px,4.2vw,18px);line-height:1.55}#cotext li+li{margin-top:4px}#cotext li::marker{color:var(--red)}#cob{margin-top:12px}
+body.tut{padding-bottom:320px}
 .cob{display:flex;gap:10px}.cob button{min-height:48px;min-width:104px}.cob button:not(.go){background:#d5e6f1;color:var(--dark)}.cob .go{margin-left:auto}
 #tutbar{position:fixed;z-index:41;top:max(10px,env(safe-area-inset-top));left:12px;display:flex;gap:8px}#tutbar button{background:var(--card);color:var(--dark);box-shadow:0 3px 10px #06152c80}body.tut .top h1{visibility:hidden}
 #lvd{border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--dark);width:min(400px,calc(100vw - 32px))}#lvd::backdrop{background:#071329cc}#lvd p{margin:0 0 18px;font-weight:700;font-size:17px;white-space:pre-line}
 </style>
-<section id="mid"><div id="turn" hidden></div><div class="in"><div id="net" hidden><p>部屋コード <b id="code"></b><button id="copy">招待リンクをコピー</button></p><p id="cs" aria-live="polite"></p></div><div id="fh" hidden></div><div id="foe" aria-live="polite" hidden></div><p id="msg" aria-live="polite"></p><div id="startrow"><div class="acts" id="acts"></div><div id="lv" class="seg" role="group" aria-label="CPUの強さ"><span>CPU</span><button data-v="1">ふつう</button><button data-v="0">つよい</button></div></div>
-<div id="ordw" class="seg" role="group" aria-label="順番" hidden><span>順番</span><button data-v="r">ランダム</button><button data-v="0">先攻</button><button data-v="1">後攻</button></div><p id="ordg" hidden>先攻・後攻は、部屋を作った人が決めます。</p>
+<section id="mid"><div id="turn" hidden></div><div class="in"><div id="net" hidden><p>部屋コード <b id="code"></b><button id="copy">招待リンクをコピー</button></p><p id="cs" aria-live="polite"></p></div><div id="fh" hidden></div><div id="foe" aria-live="polite" hidden></div><p id="msg" aria-live="polite"></p><div class="acts" id="acts"></div>
+
 </div></section>
 <section id="me"><div class="in"><div id="hand"></div>
-<div id="bergw"><svg id="berg" viewBox="0 0 700 166" preserveAspectRatio="none" aria-hidden="true"></svg><div class="row" id="mc"></div></div><div class="acts"><button id="rnd">おまかせ</button></div><div id="bad" role="alert" hidden><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 5L55 49H5Z" fill="#ffcc00" stroke="#000" stroke-width="7" stroke-linejoin="round"/><path d="M30 19V33" stroke="#000" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="42" r="3.4"/></svg><span>この並びでは始められません。<br>7から左右の端へ向かって、数字が小さくなるように並べてください。</span></div>
-<div id="tools"><button id="exb">並び方の例</button><button id="quit" hidden>部屋を出る</button></div><p id="pile"></p><ol id="log"></ol></div></section>
+<div id="bergw"><svg id="berg" viewBox="0 0 700 166" preserveAspectRatio="none" aria-hidden="true"></svg><div class="row" id="mc"></div></div><div id="set"><div class="acts"><button id="rnd">おまかせ</button><button id="exb">並び方の例</button></div><div id="startrow"><button id="start">この並びで始める</button><div id="lv" class="seg" role="group" aria-label="CPUの強さ"><span>CPU</span><button data-v="1">ふつう</button><button data-v="0">つよい</button></div></div><div id="bad" role="alert" hidden><svg viewBox="0 0 60 54" aria-hidden="true"><path d="M30 5L55 49H5Z" fill="#ffcc00" stroke="#000" stroke-width="7" stroke-linejoin="round"/><path d="M30 19V33" stroke="#000" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="42" r="3.4"/></svg><span>この並びでは始められません。<br>7から左右の端へ向かって、数字が小さくなるように並べてください。</span></div><div id="ordw" class="seg" role="group" aria-label="順番" hidden><span>順番</span><button data-v="r">ランダム</button><button data-v="0">先攻</button><button data-v="1">後攻</button></div><p id="ordg" hidden>先攻・後攻は、部屋を作った人が決めます。</p></div>
+<div id="tools"><button id="exb2">並び方の例</button><button id="quit" hidden>部屋を出る</button></div><p id="pile"></p><ol id="log"></ol></div></section>
 <style>
 #rules{background:var(--card);color:var(--dark);padding-block:32px 48px}#rules h2{font-size:28px;margin:0 0 12px}#rules h3{margin:24px 0 6px;font-size:18px}#rules p,#rules ul{margin:0 0 10px;max-width:42em}#rules ul{padding-left:1.3em}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 24px}#chars div{display:grid;grid-template-columns:28px 52px 1fr;gap:8px;align-items:center}#chars .num{font-size:24px;color:var(--red)}#chars svg{width:52px;height:46px}
 </style>
 <div id="fx" aria-hidden="true"></div><dialog id="exd" aria-labelledby="exh"><h2 id="exh">並び方の例</h2><p>7を頂点に、左右の端へ向かって数字が小さくなるように並べます。7は端に置いてもかまいません。</p><div id="exs"></div><p><b>できない例</b>：左側の「4、2」が、7へ向かう途中で小さくなっています。</p><div id="exn"></div><button class="go" id="exc">閉じる</button></dialog>
-<div id="tutbar" hidden><button id="costop">やめる</button><button id="coshow">説明を見る</button></div>
-<div id="coach" role="dialog" aria-modal="true" aria-label="チュートリアル" hidden><div id="cobox"><div id="coface" aria-hidden="true"></div><ul id="cotext" aria-live="polite"></ul><div class="cob"><button id="coback">戻る</button><button id="cohome">ホームへ</button><button class="go" id="conext">次へ</button><button class="go" id="cocpu">CPU戦で遊ぶ</button></div></div></div>
+<div id="tutbar" hidden><button id="costop">やめる</button></div>
+<div id="shadow" aria-hidden="true" hidden></div>
+<div id="coach" role="region" aria-label="チュートリアル" hidden><div id="coface" aria-hidden="true"></div><div id="cobox"><ul id="cotext" aria-live="polite"></ul><div class="cob" id="cob"><button id="coback">戻る</button><button id="cohome">ホームへ</button><button class="go" id="conext">次へ</button><button class="go" id="cocpu">CPU戦で遊ぶ</button></div></div></div>
 <dialog id="lvd" aria-labelledby="lvt"><p id="lvt"></p><div class="cob"><button id="lvno">続ける</button><button class="go" id="lvyes">ホームに戻る</button></div></dialog>
 <div id="tip" role="status" hidden></div><section id="rules"><div class="in"><h2>遊び方</h2>
 <p>氷山の頂上にいる相手の人狼（7）を、先に表にして倒したほうの勝ちです。手札でダメージを与え、表になるかどうかから数字を推理します。</p>
@@ -229,7 +234,7 @@ const ART=['',
  man('#5f9c6b','<path fill="#7a4a2c" d="M15 29Q15 13 30 13T45 29Q38 21 30 22T15 29Z"/><path d="M26 37q4 3 8 0" stroke="#34183a" stroke-width="2" fill="none"/>'),
  man('#6a4bb0','<path fill="#6a4bb0" d="M12 34Q12 10 30 8T48 34Q42 20 30 20T12 34Z"/><circle cx="30" cy="51" r="8" fill="#9fe3f0"/><circle cx="27" cy="48" r="2.5" fill="#fff"/>'),
  man('#e9e4f2','<path fill="#2c1a30" d="M14 44V28Q15 13 30 13T46 28V44L41 42V26H19V42Z"/><path d="M22 60L30 47L38 60Z" fill="#e0313f"/>'),
- '<path fill="#f08a2c" d="M12 8L25 20H35L48 8L50 34Q44 54 30 58Q16 54 10 34Z"/><path fill="#fff" d="M11 36Q24 36 30 50Q36 36 49 36Q44 54 30 58Q16 54 11 36Z"/><path d="M19 32q4-4 8 0M33 32q4-4 8 0" stroke="#34183a" stroke-width="2.5" fill="none"/><circle cx="30" cy="51" r="3" fill="#34183a"/>',
+ '<path fill="#f08a2c" d="M12 8L25 20H35L48 8L50 34Q44 54 30 58Q16 54 10 34Z"/><path fill="#fff" d="M11 36Q24 36 30 50Q36 36 49 36Q44 54 30 58Q16 54 11 36Z"/><circle cx="23" cy="31" r="2" fill="#34183a"/><circle cx="37" cy="31" r="2" fill="#34183a"/><circle cx="30" cy="51" r="3" fill="#34183a"/>',
  man('#d9a514','<path fill="#c23a86" d="M14 28L8 10L22 17L30 5L38 17L52 10L46 28Q30 18 14 28Z"/><path d="M23 36q7 7 14 0Z" fill="#8d1f2b"/>'),
  man('#3f6b57','<path fill="#2f5545" d="M8 25H52L44 20Q42 9 30 9T16 20Z"/><path d="M40 12L50 2L46 16Z" fill="#e0313f"/><path d="M47 60L54 28" stroke="#6b3f22" stroke-width="4"/>'),
  '<path fill="#59546b" d="M10 4L24 17H36L50 4L53 34Q46 48 38 58H22Q14 48 7 34Z"/><path fill="#aaa5ba" d="M20 38Q30 30 40 38L36 58H24Z"/><path d="M16 27L26 31L18 33ZM44 27L34 31L42 33Z" fill="#ffe08a"/><path d="M25 41h10l-5 6Z" fill="#26102b"/><path d="M24 51l3 5 3-5 3 5 3-5Z" fill="#fff"/>'];
@@ -284,8 +289,8 @@ function run(){clearTimeout(timer);selC=null;const tk=S.seed+':'+S.round+':'+(G&
  if(req.k==='ev')timer=setTimeout(()=>{take(it.next());run()},req.start?2600:G.played&&G.played[0]!==ME?(G.fx1?1900:1500):1100);
  else if(pos<S.dec.length)timer=setTimeout(()=>{const d=S.dec[pos];if(!(d>=0&&d<req.opts.length))return setCs('データが食い違いました。2人ともページを読み込み直してください。');pos++;take(it.next(d));run()},500);
  else if(!S.net&&req.p===1)timer=setTimeout(()=>answer(TU?tutCpu():decide(G,req,lv?2.5:.05)),900)}
-function answer(i){if(TU&&req.p===ME){TU.k++;TU.pg=0;TU.show=true}S.dec.push(i);pos++;save();sync();take(it.next(i));run()}
-const mine=()=>S.ph==='play'&&req&&req.k!=='ev'&&req.p===ME&&pos===S.dec.length&&!(TU&&TU.show);
+function answer(i){if(TU&&req.p===ME){TU.k++;TU.pg=0}S.dec.push(i);pos++;save();sync();take(it.next(i));run()}
+const mine=()=>S.ph==='play'&&req&&req.k!=='ev'&&req.p===ME&&pos===S.dec.length&&!talking();
 
 // ---- 画面 ----
 function cards(el,p){const me=p===ME,set=S.ph==='set'||S.ph==='wait',over=S.ph==='over',a=set?(me?S.a[ME]||draft:Array(7).fill(0)):G.a[p];
@@ -298,7 +303,7 @@ function draw(){const F=1-ME;cards($('oc'),F);$('ol').hidden=S.ph!=='play'&&S.ph
  const pre=S.ph==='set'&&S.round>=0&&!TU;$('lv').hidden=S.net||!pre;$('ordw').hidden=!pre||ME!==0;$('ordg').hidden=!pre||ME===0;$('net').hidden=!S.net;$('quit').hidden=!S.net;document.body.classList.toggle('prep',S.ph==='set'||S.ph==='wait');
  let m='',act='',hand='';$('turn').hidden=S.ph!=='play'||!G.turn;$('hit0').textContent=$('pile').textContent=$('log').innerHTML='';
  if(S.round<0)m='友達の部屋につないでいます…';
- else if(S.ph==='set'){m='自分の氷山をつくりましょう。\nカードは長押しやドラッグで動かせます。';act=`<button class="go" id="start" ${good()&&!(TU&&TU.n<2)?'':'disabled'}>この並びで始める</button>`}
+ else if(S.ph==='set'){m='自分の氷山をつくりましょう。\nカードは長押しやドラッグで動かせます。'}
  else if(S.ph==='wait')m='準備できました。\nあいてが氷山を並べ終わるのを待っています。';
  else{$('hit0').textContent=`手札 ${G.hand[F].length}枚`;$('turn').textContent=(G.cur===ME?'あなた':FOE)+'の番';$('turn').className=G.cur===ME?'mine':'';
   const cnt={};G.dis.forEach(c=>cnt[c]=(cnt[c]||0)+1);$('pile').textContent=`山札 ${G.deck.length}枚　捨て札：${Object.keys(cnt).map(c=>CARDS[c][0]+(cnt[c]>1?'×'+cnt[c]:'')).join('、')||'なし'}`;
@@ -311,7 +316,7 @@ function draw(){const F=1-ME;cards($('oc'),F);$('ol').hidden=S.ph!=='play'&&S.ph
   else m=G.played&&req.k==='ev'?(G.played[0]===ME?`あなた「${CARDS[G.played[1]][0]}」\n${last}`:`${FOE}の番`):(G.rec&&G.rec===G.used[F]?'':last+'\n')+`${FOE}が考えています…`;
   if(my&&req.k==='steal')hand=req.opts.map(i=>kc(G.hand[F][i],{i,can:true,sel:selC===i})).join('');else hand=G.hand[ME].map((c,i)=>kc(c,{i,kn:G.kn[ME][i],nw:i===newI,can:hk&&tutOk('c',c),sel:hk&&selC===i})).join('');
   if(my&&req.k!=='char')act=`<button class="go" id="use" ${selC===null?'disabled':''}>このカードを使う</button>`}
- $('rnd').hidden=!(S.ph==='set'&&S.round>=0);$('rnd').disabled=!!TU&&TU.n<1;
+ const st=S.ph==='set'&&S.round>=0;$('set').hidden=!st;$('exb2').hidden=st;$('start').disabled=!good()||!!TU&&TU.n<2;$('rnd').disabled=!!TU&&TU.n<1;
  const kn=S.ph==='play'?G.hand[F].filter((_,i)=>G.kn[F][i]):[];$('fh').hidden=!kn.length;$('fh').innerHTML=`<b>確認した${FOE}の手札</b>`+kn.map(c=>`<div class="kr">${hsvg(c)}<span><b>${CARDS[c][0]}</b>${CARDS[c][1]}</span></div>`).join('')+(kn.length&&kn.length<G.hand[F].length?`<div>ほか${G.hand[F].length-kn.length}枚は未確認</div>`:'');
  $('bad').hidden=!(S.ph==='set'&&S.round>=0&&!good());
  const u=(S.ph==='play'||S.ph==='over')&&G.used[F];$('foe').hidden=!u;if(u){const x=u.xs&&u.xs[u.xs.length-1],c=x||u.c;$('foe').innerHTML=`<div class="k"><small>${FOE}が使ったカード</small>${x?`<div class="via">${hsvg(u.c)}<span><b>${CARDS[u.c][0]}</b>あなたの手札から使った<br>↓</span></div>`:''}${hsvg(c)}<b>${CARDS[c][0]}</b>${CARDS[c][1]}</div><ul>${u.t.map(t=>`<li>${t}</li>`).join('')||'<li>効果を処理しています…</li>'}</ul>`}
@@ -332,7 +337,7 @@ const tap=e=>{const b=e.target.closest('button');return b&&!b.disabled?+b.datase
 $('oc').onclick=e=>{const i=tap(e);if(i>=0&&mine())answer(i)};
 $('mc').onclick=e=>{const i=tap(e);if(i>=0&&S.ph!=='set'&&mine())answer(i)};
 // ---- 並び替え：持ち上げると、ほかのカードがよけて場所を空ける（マウスはドラッグ、タッチは長押し） ----
-const canDrag=()=>S.ph==='set'&&S.round>=0&&!(TU&&(TU.show||TU.n!==0));
+const canDrag=()=>S.ph==='set'&&S.round>=0&&!(TU&&(talking()||TU.n!==0));
 let dropped=0;
 function lift(){if(!dg)return;const k=[...$('mc').children];dg.on=true;dg.k=k;dg.w=k[1].getBoundingClientRect().left-k[0].getBoundingClientRect().left;setTip(null);k[dg.i].classList.add('lift');$('mc').classList.add('jig');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}snd('use')}
 function slide(){dg.k.forEach((el,j)=>{if(j===dg.i)return;const s=j>dg.i&&j<=dg.to?-1:j<dg.i&&j>=dg.to?1:0;el.style.transform=s?`translateX(${s*dg.w}px)`:''})}
@@ -347,7 +352,8 @@ $('mc').addEventListener('contextmenu',e=>{if(S.ph==='set')e.preventDefault()});
 // キーボードでは左右の矢印キーで動かす
 $('mc').addEventListener('keydown',e=>{const d=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0,i=slotI(e);if(!d||!canDrag()||dg||i+d<0||i+d>6)return;e.preventDefault();moveTo(i,i+d);$('mc').children[i+d].querySelector('.c').focus()});
 $('hand').onclick=e=>{const i=tap(e);if(i>=0){selC=i;draw();$('hand').children[i].focus({preventScroll:true})}};
-$('acts').onclick=e=>{const id=e.target.id;if(id==='start')ready();if(id==='use'&&selC!==null)answer(selC);if(id==='again')nextRound()};
+$('acts').onclick=e=>{const id=e.target.id;if(id==='use'&&selC!==null)answer(selC);if(id==='again')nextRound()};
+$('start').onclick=()=>{if(!dg)ready()};
 $('rnd').onclick=()=>{if(dg)return;draft=pick(WALL);if(TU&&TU.n===1)tutNext();draw()};
 // ---- ホームに戻る ----
 function askHome(){if(S.net||S.ph==='play'){$('lvt').textContent=S.net?'部屋を出て、ホームに戻りますか？':'対戦をやめて、ホームに戻りますか？';$('lvd').showModal()}else goHome()}
@@ -359,7 +365,7 @@ $('lv').onclick=e=>{const b=e.target.closest('button');if(b){lv=+b.dataset.v;dra
 const EX=[[1,2,3,7,6,5,4],[1,3,5,7,6,4,2],[2,4,5,6,7,3,1],[7,6,5,4,3,2,1]],NG=[1,4,2,7,6,5,3];
 const exRow=a=>`<div class="ex" role="img" aria-label="${a.join(' ')}">${a.map(n=>`<span class="num ${n===7?'w':''}" style="margin-bottom:${(n-1)*5}px">${n}</span>`).join('')}</div>`;
 $('exs').innerHTML=EX.map(exRow).join('');$('exn').innerHTML=exRow(NG);
-$('exb').onclick=()=>{setTip(null);$('exd').showModal()};$('exc').onclick=()=>$('exd').close();$('exd').onclick=e=>{if(e.target===$('exd'))$('exd').close()};
+$('exb').onclick=$('exb2').onclick=()=>{setTip(null);$('exd').showModal()};$('exc').onclick=()=>$('exd').close();$('exd').onclick=e=>{if(e.target===$('exd'))$('exd').close()};
 
 // ---- 通信（PeerJS） ----
 const PREFIX='hyozan-jinro-v7-',OPT=window.PEER_OPTS;
@@ -519,7 +525,7 @@ const EV={
 function playFx(e){if(S.ph!=='play'&&S.ph!=='over')return;if(calm.matches){const n={hit:e.src==='gren'?'boom':'pow',win:e.s!==ME?'win':'lose',open:'flip'}[e.t]||e.t;snd(n);return}try{EV[e.t](e)}catch(x){console.error(x)}}
 // ---- ホーム画面 ----
 function showHome(on){document.body.classList.toggle('home',on);document.body.classList.toggle('tut',!!TU);$('homemenu').hidden=false;$('online').hidden=true;$('onmsg').textContent='';scrollTo(0,0)}
-function goHome(){clearTimeout(timer);TU=null;$('fx').innerHTML='';$('coach').hidden=true;newCpu();draft=pick(WALL);showHome(true)}
+function goHome(){clearTimeout(timer);TU=null;$('fx').innerHTML='';$('coach').hidden=$('shadow').hidden=true;newCpu();draft=pick(WALL);showHome(true)}
 function playCpu(){TU=null;clearTimeout(timer);$('fx').innerHTML='';draft=pick(WALL);newCpu();showHome(false)}
 $('cast').innerHTML=[1,2,3,4,5,6].map(n=>svg(ART[n])).join('');$('art').innerHTML='<svg viewBox="0 0 400 270"><g transform="translate(140 -4) scale(2)">'+BACK.replace(/<\/?svg[^>]*>/g,'')+'</g><path fill="#cfeaf7" d="M200 92L232 128L262 136L306 196L340 206L384 270H16L58 204L96 194L132 138L166 128Z"/><path fill="#f3fbff" d="M200 92L166 128L132 138L96 194L58 204L16 270H150L176 196L190 150Z"/><path fill="#8fc4e0" d="M200 92L232 128L262 136L306 196L340 206L384 270H270L248 204L222 160Z"/><path fill="#b9def0" d="M200 92L222 160L248 204L270 270H222L214 180Z"/><path fill="#2f7db5" d="M-3000 262H-20Q15 252 50 262T120 262T190 262T260 262T330 262T420 262H3400V3000H-3000Z"/><path fill="#26699f" d="M-3000 330Q-1400 300 200 330T3400 330V3000H-3000Z"/><path fill="#1c5488" d="M-3000 410Q-1400 440 200 410T3400 410V3000H-3000Z"/><path fill="none" stroke="#e3f5fc" stroke-width="3" stroke-linecap="round" d="M10 259Q30 252 50 260M110 260Q130 253 155 260M240 260Q262 253 285 260M350 260Q370 253 392 260"/></svg>';
 $('gocpu').onclick=()=>{snd('use');playCpu()};
@@ -528,9 +534,9 @@ $('onback').onclick=()=>{$('homemenu').hidden=false;$('online').hidden=true;$('o
 $('gotut').onclick=()=>{snd('use');startTut()};
 
 // ---- チュートリアル ----
-// n=段階（0:並び替え 1:おまかせ 2:決定 3:バトル） k=バトルで自分が選んだ回数 pg=説明のページ show=説明を表示中 c=CPUの手番 fin=決着の演出が終わった
+// n=段階（0:並び替え 1:おまかせ 2:決定 3:バトル） k=バトルで自分が選んだ回数 pg=説明のページ c=CPUの手番 fin=決着の演出が終わった
 const TA=[1,2,5,7,6,4,3]; // CPUの並び。Bは2、Dは人狼
-const PREP=[{at:'#mc .slot:nth-child(2) .c,#bad',p:[
+const PREP=[{at:'#mc .slot:nth-child(2) .c,#bad',hole:'#bergw,#bad',p:[
   ['ようこそ！','氷山の頂上にいる、相手の人狼を倒すゲームです。','まずは自分の氷山をつくります。'],
   ['1〜7のカードを1枚ずつ、伏せて並べます。','7を頂上にします。','左右の端へ向かって、数字が小さくなるように並べます。'],
   ['今は「4」と「3」の順番が逆です。','そのため、カードの下に警告マークが出ています。','「4」を「3」の右へドラッグしてください。','スマホでは、長押ししてから動かします。']]},
@@ -562,23 +568,31 @@ const BATTLE=[
  {t:3,at:OT,p:[['これで決着です。','「D」を押してください。']]}];
 const LAST={at:'',p:[['人狼を倒したので、あなたの勝ちです！','チュートリアルはこれで終わりです。','カードやキャラの効果は、対戦画面の下の「遊び方」でいつでも見られます。']]};
 const tutStep=()=>S.ph==='over'?LAST:TU.n<3?PREP[TU.n]:BATTLE[TU.k]||LAST;
-const tutOk=(kind,v)=>!TU||!TU.show&&BATTLE[TU.k]?.[kind]===v;
-function tutNext(){TU.n++;TU.pg=0;TU.show=true}
-function startTut(){clearTimeout(timer);TU={n:0,k:0,pg:0,c:0,show:true,fin:false};ME=0;FOE='CPU';S=base(false,1);draft=[1,4,3,7,6,5,2];showHome(false);draw()}
+// まだ「次へ」が残っている間は、カードを操作できない
+const talking=()=>!!TU&&TU.pg<tutStep().p.length-1;
+const tutOk=(kind,v)=>!TU||!talking()&&BATTLE[TU.k]?.[kind]===v;
+function tutNext(){TU.n++;TU.pg=0}
+function startTut(){clearTimeout(timer);TU={n:0,k:0,pg:0,c:0,fin:false};ME=0;FOE='CPU';S=base(false,1);draft=[1,4,3,7,6,5,2];showHome(false);draw()}
 // 手札とCPUの動きを決めておく。キャラの効果はここでは発動させない
 function rig(G){G.mute=true;G.hand=[['punch','power'],['punch','power']];G.deck=['cliff','reck','pinch','curse','sacr','thief','proof','goat','drain','gren','abura','abura','push']}
 const TC=[['punch',3],['power',6],['abura',5]]; // CPUの手：使うカードと、狙うあなたの数字
 function tutCpu(){const[c,v]=TC[TU.c];if(req.k==='card')return G.hand[1].indexOf(c);TU.c++;return req.opts.findIndex(([s,i])=>s===0&&G.a[0][i]===v)}
-let ckey='';
-function drawCoach(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));const c=$('coach');$('tutbar').hidden=!TU;if(!TU){c.hidden=true;return}
+// 半透明の黒いレイヤー(#shadow)を全体に重ね、操作する場所だけ切り抜く。切り抜いた所はそのまま押せる
+let ckey='',holes=[],hraf=0;
+function cutHoles(){hraf=0;const h=$('shadow');if(h.hidden)return;const W=innerWidth,H=innerHeight;let d=`M0 0H${W}V${H}H0Z`;for(const e of holes){if(!e.isConnected)continue;const r=e.getBoundingClientRect(),m=8,k=12;if(!r.width||!r.height)continue;const x=r.left-m,y=r.top-m,w=r.width+m*2,t=r.height+m*2;d+=`M${x+k} ${y}h${w-2*k}a${k} ${k} 0 0 1 ${k} ${k}v${t-2*k}a${k} ${k} 0 0 1 ${-k} ${k}h${2*k-w}a${k} ${k} 0 0 1 ${-k} ${-k}v${2*k-t}a${k} ${k} 0 0 1 ${k} ${-k}z`}
+ const v=`path(evenodd,"${d}")`;if(h.dataset.v!==v){h.dataset.v=v;h.style.clipPath=v}hraf=requestAnimationFrame(cutHoles)}
+function drawCoach(){document.querySelectorAll('.glow').forEach(e=>e.classList.remove('glow'));const c=$('coach');$('tutbar').hidden=!TU;if(!TU){c.hidden=$('shadow').hidden=true;holes=[];return}
  if(S.ph==='over'&&rev&&!TU.fin){const u=TU;setTimeout(()=>{if(TU===u){u.fin=true;draw()}},1500)}
- const my=S.ph==='play'?req&&req.k!=='ev'&&req.p===ME:S.ph!=='over'||TU.fin,st=tutStep(),end=S.ph==='over',on=!!(TU.show&&my);
- c.hidden=!on;$('coshow').hidden=on||!my||end;$('costop').hidden=end&&TU.fin;const k=[S.ph,TU.n,TU.k,TU.pg,on,selC].join();
- if(on){const h=st.p[TU.pg].map(t=>`<li>${t}</li>`).join('');if($('cotext').innerHTML!==h)$('cotext').innerHTML=h;const last=TU.pg===st.p.length-1;$('conext').textContent=last?'やってみる':'次へ';$('conext').hidden=end;$('coback').hidden=!TU.pg||end;$('cocpu').hidden=$('cohome').hidden=!end;if(k!==ckey){ckey=k;(end?$('cocpu'):$('conext')).focus({preventScroll:true})}return}
- if(!my||!st.at)return;const E=[...document.querySelectorAll(st.at)];E.forEach(e=>e.classList.add('glow'));
- if(k!==ckey){ckey=k;const T=selC!==null&&$('use')?[$('use')]:E;setTimeout(()=>{const q=T.filter(e=>e.isConnected).map(e=>e.getBoundingClientRect()).filter(r=>r.height);if(!q.length)return;const top=Math.min(...q.map(r=>r.top)),bot=Math.max(...q.map(r=>r.bottom));if(top<70||bot>innerHeight-10)scrollBy({top:top-Math.max(74,(innerHeight-(bot-top))/2),behavior:calm.matches?'auto':'smooth'})},60)}}
-$('conext').onclick=()=>{if(TU.pg<tutStep().p.length-1)TU.pg++;else TU.show=false;draw()};$('coback').onclick=()=>{TU.pg--;draw()};
-$('coshow').onclick=()=>{selC=null;TU.show=true;TU.pg=tutStep().p.length-1;draw()};
+ const on=!!(S.ph==='play'?req&&req.k!=='ev'&&req.p===ME:S.ph!=='over'||TU.fin),st=tutStep(),end=S.ph==='over',act=on&&!talking()&&!end;
+ c.hidden=$('shadow').hidden=!on;$('costop').hidden=end&&TU.fin;holes=[];if(!on)return;
+ const h=st.p[TU.pg].map(t=>`<li>${t}</li>`).join('');if($('cotext').innerHTML!==h)$('cotext').innerHTML=h;
+ $('conext').hidden=act||end;$('coback').hidden=!TU.pg||end;$('cocpu').hidden=$('cohome').hidden=!end;$('cob').hidden=act&&!TU.pg;
+ if(act){holes=[...document.querySelectorAll(st.hole||st.at)];document.querySelectorAll(st.at).forEach(e=>e.classList.add('glow'))}
+ if(!hraf)cutHoles();
+ const k=[S.ph,TU.n,TU.k,TU.pg,selC].join();if(k===ckey)return;ckey=k;if(!act){(end?$('cocpu'):$('conext')).focus({preventScroll:true});return}
+ // 操作する場所が吹き出しに隠れないように動かす
+ setTimeout(()=>{const T=selC!==null&&$('use')?[$('use')]:holes,q=T.filter(e=>e.isConnected).map(e=>e.getBoundingClientRect()).filter(r=>r.height);if(!q.length)return;const top=Math.min(...q.map(r=>r.top)),bot=Math.max(...q.map(r=>r.bottom)),room=c.getBoundingClientRect().top;if(top<66||bot>room-12)scrollBy({top:top-Math.max(66,(room-(bot-top))/2),behavior:calm.matches?'auto':'smooth'})},60)}
+$('conext').onclick=()=>{TU.pg++;draw()};$('coback').onclick=()=>{TU.pg--;selC=null;draw()};
 $('costop').onclick=$('cohome').onclick=goHome;$('cocpu').onclick=playCpu;$('coface').innerHTML=svg(ART[1]);
 function boot(){goHome();const c=location.hash.slice(1).toUpperCase();if(!/^[A-Z0-9]{6}$/.test(c))return;const s=store(ses,'hyz7'),h=store(loc,'hyz7-host');
  if(s&&s.code===c)resume(s);else if(h&&h.code===c)resume(h,true);else join(c)}
