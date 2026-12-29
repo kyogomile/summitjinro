@@ -86,10 +86,10 @@ const PEAKN=[1,6,15,20,15,6,1];
 const WALL=ALL.map(a=>({a,w:1/Math.sqrt(PEAKN[a.indexOf(7)])}));
 function pick(ws){let t=0;for(const x of ws)t+=x.w;let r=Math.random()*t;for(const x of ws){r-=x.w;if(r<=0)return x.a}return ws[ws.length-1].a}
 const NAME=['','村人','占い師','霊媒師','キツネ','狂人','狩人','人狼'];
-const CARDS={punch:['パンチ','キャラ1体に2ダメージ。'],power:['全力パンチ','自分の手札を公開する。相手のキャラ1体に3ダメージ。'],drain:['吸血','相手のキャラ1体に1ダメージ。自分のキャラ1体を2回復。'],goat:['スケープゴート','相手は4以上のキャラを1体選ぶ。それに4ダメージ。'],gren:['グレラン','相手のキャラを3体選ぶ。相手はその中から2体を選んで両方に2点与える。'],push:['ダメ押し','相手のキャラ1体に1ダメージ。すでに傷ついていたら3ダメージ。'],curse:['イレカエール','相手のダメージを受けている2体のダメージを入れ替える。'],pinch:['挟み撃ち','相手の両端のキャラ2体に2ダメージずつ。'],reck:['捨て身','自分のキャラ1体に2ダメージ。相手のキャラ1体に3ダメージ。'],cliff:['崖っぷち','相手の左右の端のキャラどちらかに3ダメージ。'],sacr:['生贄','自分のキャラ1体を表にする。それが受けていたダメージを相手のキャラ1体に与える。'],thief:['強奪','相手の手札を見て1枚使用する。相手は1枚引く。'],proof:['証拠','相手の2体を選ぶ。数字が小さい方に2ダメージ。'],abura:['油揚げパンチ','相手のキャラ1体に1ダメージ。それがキツネなら表にする。']};
+const CARDS={punch:['パンチ','キャラ1体に2ダメージ。'],power:['全力パンチ','自分の手札を公開する。相手のキャラ1体に3ダメージ。'],drain:['吸血','相手のキャラ1体に1ダメージ。自分のキャラ1体を2回復。'],goat:['立候補','相手は4以上のキャラを1体選ぶ。それに4ダメージ。'],gren:['グレラン','相手のキャラを3体選ぶ。相手はその中から2体を選んで両方に2点与える。'],push:['ダメ押し','相手のキャラ1体に1ダメージ。すでに傷ついていたら3ダメージ。'],curse:['イレカエール','相手のダメージを受けている2体のダメージを入れ替える。'],pinch:['挟み撃ち','相手の両端のキャラ2体に2ダメージずつ。'],reck:['捨て身','自分のキャラ1体に2ダメージ。相手のキャラ1体に3ダメージ。'],cliff:['崖っぷち','相手の左右の端のキャラどちらかに3ダメージ。'],sacr:['生贄','自分のキャラ1体を表にする。それが受けていたダメージを相手のキャラ1体に与える。'],thief:['強奪','相手の手札を見て1枚使用する。相手は1枚引く。'],proof:['証拠','相手の2体を選ぶ。数字が小さい方に2ダメージ。'],abura:['油揚げパンチ','相手のキャラ1体に1ダメージ。それがキツネなら表にする。']};
 const COPIES=2;
 // キツネ(4)はダメージでは表にならない
-let KG=2.6,KR=2; // CPUから見たスケープゴートとグレランの価値
+let KG=2.6,KR=2; // CPUから見た立候補とグレランの価値
 const need=v=>v===4?Infinity:v;
 const flips=(v,d)=>d>=need(v);
 function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -155,7 +155,7 @@ function* play(G){try{for(;;){const p=G.cur;G.turn++;G.played=null;G.rec=null;dr
    const fx=[];yield*cardFx(G,p,c,fx);yield{k:'ev'};while(fx.length){const[s,v]=fx.shift();if(v===1||v===4)continue;yield*charFx(G,s,v,fx);yield{k:'ev'}}}
   G.cur=1-p}}catch(e){if(e!==G)throw e}}
 // ---- CPU（伏せカードの中身は見ない） ----
-// 公開情報（表のカード・受けたダメージ・証拠で比べた大小・スケープゴートで選んだ4以上・油揚げパンチでキツネでないとわかったカード）に合う並びだけを残す
+// 公開情報（表のカード・受けたダメージ・証拠で比べた大小・立候補で選んだ4以上・油揚げパンチでキツネでないとわかったカード）に合う並びだけを残す
 function belief(G,s){return WALL.filter(({a})=>G.cmp[s].every(([l,h])=>a[l]<a[h])&&G.big[s].every(i=>a[i]>=4)&&G.nofox[s].every(i=>a[i]!==4)&&a.every((v,i)=>G.o[s][i]?v===G.a[s][i]:!flips(v,G.m[s][i])&&!G.o[s].some((o,j)=>o&&G.a[s][j]===v)))}
 function wolfP(ws){const p=Array(7).fill(0);let t=0;for(const x of ws){p[x.a.indexOf(7)]+=x.w;t+=x.w}return p.map(v=>v/(t||1))}
 const ent=p=>p.reduce((h,x)=>x>0?h-x*Math.log2(x):h,0);
@@ -195,21 +195,21 @@ const BACK=svg('<path fill="#f03a45" fill-rule="evenodd" d="M30 58L25 52L20 54L1
 // 手札カードの絵
 const K='#34183a',RED='#e0313f',SK='#ffd2b0';
 const fist=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="0" y="4" width="26" height="21" rx="7" fill="${c}"/><path d="M7 5v9M13.500 4v10M20 5v9" stroke="${K}" stroke-width="1.800" stroke-linecap="round"/><path d="M3 18Q12 13 18 19" stroke="${K}" stroke-width="1.800" fill="none" stroke-linecap="round"/><rect x="5" y="24" width="16" height="9" rx="2" fill="${RED}"/></g>`;
-const hood=(x,y,k,c='#b01f33')=>`<g transform="translate(${x} ${y}) scale(${k})"><path fill="${c}" d="M0 28Q-1 5 12 0Q25 5 24 28Z"/><ellipse cx="12" cy="15" rx="6" ry="7" fill="#5a1024"/></g>`;
+const who2=(n,x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})">${ART[n]}</g>`; // キャラの絵を小さく置く
 const star=(x,y,r,c)=>`<path fill="${c}" d="M${x} ${y-r}L${x+r*.3} ${y-r*.3}L${x+r} ${y}L${x+r*.3} ${y+r*.3}L${x} ${y+r}L${x-r*.3} ${y+r*.3}L${x-r} ${y}L${x-r*.3} ${y-r*.3}Z"/>`;
 const HART={
  punch:fist(15,16,1.15,SK)+'<path d="M8 14L13 19M30 6V13M52 14L47 19" stroke="#e0313f" stroke-width="3.500" stroke-linecap="round"/>',
  power:star(30,30,29,'#ffb347')+star(30,30,20,RED)+fist(16,14,1.080,SK),
- drain:'<path fill="#59546b" d="M30 18Q34 8 38 14Q48 6 58 12Q52 18 53 28Q46 24 42 30Q36 26 30 34Q24 26 18 30Q14 24 7 28Q8 18 2 12Q12 6 22 14Q26 8 30 18Z"/><circle cx="27" cy="20" r="1.800" fill="#ffe08a"/><circle cx="33" cy="20" r="1.800" fill="#ffe08a"/><path fill="#e0313f" d="M30 36Q39 47 30 55Q21 47 30 36Z"/>',
- goat:'<path d="M18 20Q4 18 7 6Q12 14 22 14M42 20Q56 18 53 6Q48 14 38 14" fill="#b98a5a" stroke="#34183a" stroke-width="1.500"/><path fill="#fff" stroke="#34183a" stroke-width="2" d="M18 16Q30 8 42 16L39 38Q30 50 21 38Z"/><path fill="#fff" stroke="#34183a" stroke-width="2" d="M18 22L6 27L17 30ZM42 22L54 27L43 30Z"/><circle cx="25" cy="26" r="2" fill="#34183a"/><circle cx="35" cy="26" r="2" fill="#34183a"/><path d="M26 38q4 3 8 0" stroke="#34183a" stroke-width="2" fill="none"/><path fill="#d9d2df" d="M26 44L30 56L34 44Z"/>',
+ drain:'<path fill="#59546b" stroke="#34183a" stroke-width="2" stroke-linejoin="round" d="M30 24L24 14L23 23Q16 11 3 14Q9 22 6 35Q12 31 17 38Q22 33 26 43L30 49L34 43Q38 33 43 38Q48 31 54 35Q51 22 57 14Q44 11 37 23L36 14Z"/><path d="M23 23Q15 25 17 38M37 23Q45 25 43 38" stroke="#34183a" stroke-width="1.500" fill="none"/><circle cx="26.500" cy="28" r="2.300" fill="#ffe08a"/><circle cx="33.500" cy="28" r="2.300" fill="#ffe08a"/><path d="M27 34H33L31.700 38L30.500 34.500L29.500 34.500L28.300 38Z" fill="#fff"/>',
+ goat:'<path fill="#f08a2c" stroke="#34183a" stroke-width="2.500" stroke-linejoin="round" d="M20 60L21 38Q11 33 13 22Q12 14 18 14Q19 6 25 7Q30 2 35 7Q41 6 42 14Q48 14 47 22Q49 33 39 38L40 60Z"/><path d="M23.500 9V18M30 6V16M36.500 9V18" stroke="#34183a" stroke-width="2" stroke-linecap="round"/><path fill="#fff8f3" d="M22 60L23 50L27 53L30 49L33 53L37 50L38 60Z"/><g fill="#5a2a3a"><path d="M30 23Q38 25 37 31Q34 35 30 32Q26 35 23 31Q22 25 30 23Z"/><ellipse cx="18.500" cy="23" rx="2.300" ry="3.200"/><ellipse cx="26" cy="19.500" rx="2.300" ry="3"/><ellipse cx="34" cy="19.500" rx="2.300" ry="3"/><ellipse cx="41.500" cy="23" rx="2.300" ry="3.200"/></g><path d="M6 12L10 16M54 12L50 16M4 24H8M56 24H52" stroke="#e0313f" stroke-width="3" stroke-linecap="round"/>',
  gren:'<path fill="#4d7a4a" stroke="#34183a" stroke-width="2" d="M14 36Q14 20 28 20T42 36T28 54T14 36Z"/><path d="M28 21V53M15 32H41M15 42H41" stroke="#34183a" stroke-width="1.500"/><rect x="22" y="11" width="12" height="9" rx="2" fill="#59546b"/><path d="M34 13Q48 14 46 32" stroke="#59546b" stroke-width="4" fill="none"/><circle cx="16" cy="13" r="5" fill="none" stroke="#d9a514" stroke-width="3"/>',
- push:hood(17,26,1.080)+'<path fill="#e0313f" d="M24 3H36V13H44L30 25L16 13H24Z"/><path d="M8 30L4 26M52 30L56 26" stroke="#e0313f" stroke-width="3" stroke-linecap="round"/>',
- curse:'<path d="M15 20Q30 4 45 18" fill="none" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/><path fill="#2a9d8f" d="M50 9L51 26L36 21Z"/><path d="M45 42Q30 58 15 44" fill="none" stroke="#c23a86" stroke-width="5" stroke-linecap="round"/><path fill="#c23a86" d="M10 53L9 36L24 41Z"/><circle cx="16" cy="29" r="10" fill="#34183a" stroke="#fff" stroke-width="2"/><circle cx="44" cy="33" r="10" fill="#e0313f" stroke="#fff" stroke-width="2"/><path d="M12 29H20M40 33H48M44 29V37" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
- abura:'<g transform="rotate(-8 30 34)">'+fist(13,15,1.200,SK)+'</g><path fill="#e8a33d" stroke="#34183a" stroke-width="2.500" stroke-linejoin="round" d="M8 30Q9 14 22 9Q36 4 48 11Q55 17 53 31Q46 27 39 31Q32 26 25 31Q17 27 8 30Z"/><path fill="#f7cf7c" d="M13 24Q15 15 25 12Q36 9 45 14Q36 14 27 17Q18 19 13 24Z"/><path d="M24 21l4 1M35 18l4 1M42 23l3 1" stroke="#b8741f" stroke-width="2" stroke-linecap="round"/>',
+ push:who2(6,11.400,23,.620)+'<path fill="#e0313f" d="M24 1H36V10H44L30 23L16 10H24Z"/><path d="M8 34L3 30M52 34L57 30" stroke="#e0313f" stroke-width="3" stroke-linecap="round"/>',
+ curse:'<path d="M15 20Q30 4 45 18" fill="none" stroke="#2a9d8f" stroke-width="5" stroke-linecap="round"/><path fill="#2a9d8f" d="M50 9L51 26L36 21Z"/><path d="M45 42Q30 58 15 44" fill="none" stroke="#c23a86" stroke-width="5" stroke-linecap="round"/><path fill="#c23a86" d="M10 53L9 36L24 41Z"/><circle cx="16" cy="29" r="10" fill="#34183a" stroke="#fff" stroke-width="2"/><circle cx="44" cy="33" r="10" fill="#e0313f" stroke="#fff" stroke-width="2"/><g fill="#fff" font-family="Dela Gothic One,sans-serif" font-weight="700" font-size="14" text-anchor="middle"><text x="16" y="34">1</text><text x="44" y="38">5</text></g>',
+ abura:'<g transform="rotate(-9 30 31)"><path fill="#b8741f" stroke="#34183a" stroke-width="2.500" stroke-linejoin="round" d="M7 19Q6 13 12 13Q30 10 48 13Q54 13 53 19Q55 31 53 44Q53 50 47 50Q30 53 13 50Q7 50 7 44Q5 31 7 19Z"/><path fill="#eba63c" d="M9 18Q9 15 13 15Q30 12.500 47 15Q51 15 51 18Q53 30 51 40Q51 44 47 44Q30 47 13 44Q9 44 9 40Q7 30 9 18Z"/><path fill="#f8d27f" d="M14 20Q30 16 45 20Q43 26 33 25Q20 24 15 29Q12 25 14 20Z"/><g stroke="#c47f22" stroke-width="2.200" stroke-linecap="round"><path d="M20 35l5 1M32 31l6 -1M40 38l4 -1M28 40l4 0M44 27l2 2M15 38l1 1"/></g></g>',
  proof:'<path d="M38 38L54 54" stroke="#6b3f22" stroke-width="8" stroke-linecap="round"/><circle cx="25" cy="25" r="19" fill="#d8f3f8" stroke="#34183a" stroke-width="4"/><g fill="#59546b"><path d="M25 25Q33 27 32 33Q29 37 25 34Q21 37 18 33Q17 27 25 25Z"/><ellipse cx="16" cy="23" rx="2.800" ry="3.800"/><ellipse cx="22" cy="17" rx="2.800" ry="4"/><ellipse cx="29" cy="17" rx="2.800" ry="4"/><ellipse cx="35" cy="23" rx="2.800" ry="3.800"/></g><path d="M12 19Q15 12 21 10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
- pinch:hood(20,17,.850)+'<path fill="#e0313f" d="M0 24H8V16L19 29L8 42V34H0ZM60 24H52V16L41 29L52 42V34H60Z"/>',
+ pinch:who2(1,12,11,.600)+'<path fill="#e0313f" d="M0 24H7V16L17 29L7 42V34H0ZM60 24H53V16L43 29L53 42V34H60Z"/>',
  reck:star(43,30,16,'#ffb347')+'<path d="M3 20H14M1 30H12M3 40H14" stroke="#c23a86" stroke-width="3.500" stroke-linecap="round"/><circle cx="35" cy="26" r="10" fill="#ffd2b0"/><path fill="#e0313f" d="M27 20Q36 12 45 21L44 25Q36 20 27 24Z"/><path fill="#3f6b57" d="M12 48Q14 32 30 34L38 42L30 54Z"/><path d="M37 28l5 1" stroke="#34183a" stroke-width="2.500"/>',
- cliff:'<path fill="#8a6a55" d="M2 30H34L30 38L33 46L27 60H2Z"/><path fill="#5f9c6b" d="M2 25H36L34 32H2Z"/>'+hood(18,1,.850)+'<path d="M46 26V46" stroke="#e0313f" stroke-width="4"/><path fill="#e0313f" d="M38 43H54L46 56Z"/>',
+ cliff:'<path fill="#8a6a55" d="M2 30H36L32 38L35 46L29 60H2Z"/>'+who2(2,2,-3.500,.560)+'<path fill="#5f9c6b" d="M2 26H38L36 33H2Z"/><path d="M47 22V44" stroke="#e0313f" stroke-width="4"/><path fill="#e0313f" d="M39 41H55L47 55Z"/>',
  sacr:'<path fill="#b9b2c6" d="M8 42H52V50H8Z"/><path fill="#857d96" d="M13 50H47V58H13Z"/><path fill="#f08a2c" d="M30 6Q46 22 41 35Q38 42 30 42T19 35Q15 26 23 19Q24 25 27 25Q25 14 30 6Z"/><path fill="#ffe08a" d="M30 24Q37 31 34 37Q30 42 26 37Q23 32 30 24Z"/>',
  thief:'<rect x="30" y="8" width="21" height="29" rx="3" fill="#fff" stroke="#34183a" stroke-width="2" transform="rotate(14 40 22)"/><path fill="#e0313f" d="M37 17l9 2.200-2 9-9-2.200Z"/><path fill="#59546b" d="M2 60L8 42L22 32Q30 26 35 30Q37 33 32 36L41 33Q46 34 44 38L33 48Q26 58 16 60Z"/><path d="M26 41L39 36" stroke="#34183a" stroke-width="1.500"/>'};
 const hsvg=c=>svg(HART[c]);
@@ -420,13 +420,14 @@ function hitFx({by,src,list,up,pair}){const isUp=(s,i)=>up.some(u=>u[0]===s&&u[1
   if(src==='gren')fly(svg(HART.gren),A,b,54,T,{arc:110,spin:420,delay:dl,ease:'linear'});
   else if(src==='pinch'){const L=k===0?-1:1;fly(DART,[b[0]+L*130,b[1]],b,58,T,{aim:0})}
   else if(src==='proof'){const o=pair?cen(...pair[1]):[b[0]+90,b[1]];fly(svg(HART.proof),o,b,84,T,{arc:26,ease:'ease-in-out'})}
+  else if(src==='goat')put(svg(HART.goat),b[0],b[1]-46,92,[{transform:'translateY(70px) scale(.5)'},{transform:'translateY(-12px) rotate(-8deg)',offset:.45},{transform:'rotate(8deg)',offset:.65},{transform:'rotate(-6deg)',offset:.85},{transform:'none',opacity:0}],T+420);
   else if(src==='cliff'){const e=elOf(s,i),dir=i<3?-1:1;e&&e.animate([{transform:'none'},{transform:`translateX(${dir*10}px) rotate(${dir*14}deg)`,offset:.35},{transform:`translateX(${dir*12}px) rotate(${dir*9}deg)`,offset:.5},{transform:`translate(${dir*18}px,70px) rotate(${dir*38}deg)`,offset:.95},{transform:'none'}],{duration:T+60});}
   else if(src==='n6')fly(ARROW,A,b,62,T-60,{aim:90});
   else if(src==='n5'){if(!k){const c=cen(s,G.a[s].indexOf(5));[0,110].forEach(q=>put(RING(q?'#ffcf4a':'#c23a86'),c[0],c[1],90,[{transform:'scale(.2)'},{transform:'scale(7)',opacity:0}],620,{delay:q}));shake(elOf(s,G.a[s].indexOf(5)),12,500);snd('boing')}late=230+k*50}
   else if(src==='push')fly(DART,[b[0],b[1]-150],b,64,T-80,{aim:0,ease:'cubic-bezier(.8,-.4,1,.6)'});
   else if(src==='sacr')fly(FLAME,cen(by,flameAt(by)),b,56,T,{spin:360,arc:40});
   else if(src==='reck'&&s===by){late=60}
-  else fly(svg(src==='power'||src==='punch'?fist(15,14,1.150,SK):HART[src]||HART.punch),A,b,src==='power'?96:66,T,{spin:src==='goat'?360:0,arc:src==='goat'?70:0});
+  else fly(svg(src==='power'||src==='punch'?fist(15,14,1.150,SK):HART[src]||HART.punch),A,b,src==='power'?96:66,T,{});
   wait(()=>impact(s,i,n,src,isUp(s,i)),late);
   if(src==='drain')wait(()=>{const h=home(by);snd('drain');for(let q=0;q<6;q++)fly(DROP,b,[h[0]+(q-2.5)*26,h[1]+10],24,440,{arc:36,delay:q*55})},T+140)});
  if(src!=='n5'&&src!=='cliff')snd(src==='n6'?'arrow':src==='proof'?'see':'fly')}
